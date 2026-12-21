@@ -1,0 +1,5241 @@
+{
+ "updated": "2026-12-21T19:18:38+05:30",
+ "levels": [
+  {
+   "code": "none",
+   "name": "Not collected yet",
+   "means": "We have not collected this election's files yet."
+  },
+  {
+   "code": "nofile",
+   "name": "No files from the site",
+   "means": "The CEO's site listed files but gave none (dead links or a site that is down)."
+  },
+  {
+   "code": "some",
+   "name": "Some Form 20s",
+   "means": "Form 20s for some constituencies, not all."
+  },
+  {
+   "code": "f20",
+   "name": "All Form 20s",
+   "means": "A Form 20 for every constituency. No polling-station list for this election yet."
+  },
+  {
+   "code": "both",
+   "name": "Form 20s and polling stations",
+   "means": "A Form 20 for every constituency, and the list of polling stations."
+  },
+  {
+   "code": "reading",
+   "name": "Being read",
+   "means": "The Form 20s are being read into tables; some still fail their own arithmetic checks."
+  },
+  {
+   "code": "ready",
+   "name": "Ready to use",
+   "means": "Read into tables that pass their checks, and published."
+  }
+ ],
+ "states": [
+  {
+   "code": "ap",
+   "name": "Andhra Pradesh",
+   "acs": 175,
+   "pcs": 25,
+   "ceo": "https://ceoandhra.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2004",
+     "level": "f20",
+     "files": 292,
+     "bytes": 31029874,
+     "failed": 2,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 292
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2009",
+     "level": "f20",
+     "files": 294,
+     "bytes": 20212897,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 293,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2019",
+     "level": "f20",
+     "files": 175,
+     "bytes": 570452451,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 7,
+      "scan": 168
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 292,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 283,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 200,
+     "bytes": 707316163,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 171,
+      "text": 29
+     }
+    }
+   ]
+  },
+  {
+   "code": "ar",
+   "name": "Arunachal Pradesh",
+   "acs": 60,
+   "pcs": 2,
+   "ceo": "https://ceoarunachal.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2024",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 60,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 2,
+     "bytes": 1713932,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    }
+   ]
+  },
+  {
+   "code": "as",
+   "name": "Assam",
+   "acs": 126,
+   "pcs": 14,
+   "ceo": "https://ceoassam.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2006",
+     "level": "f20",
+     "files": 129,
+     "bytes": 54969017,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "scan": 2,
+      "text": 127
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2011",
+     "level": "f20",
+     "files": 126,
+     "bytes": 8420856,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 126
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2016",
+     "level": "f20",
+     "files": 126,
+     "bytes": 12150917,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 126
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2026",
+     "level": "both",
+     "files": 126,
+     "bytes": 17496721,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 126
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 1,
+     "bytes": 106800,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "f20",
+     "files": 1,
+     "bytes": 113625,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "some",
+     "files": 1,
+     "bytes": 331438,
+     "failed": 7,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "some",
+     "files": 14,
+     "bytes": 3598686,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 14
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "some",
+     "files": 13,
+     "bytes": 8732869,
+     "failed": 6,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 13
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 125,
+     "bytes": 17455221,
+     "failed": 6,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 125
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 140,
+     "bytes": 22539078,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 138,
+      "scan": 2
+     }
+    }
+   ]
+  },
+  {
+   "code": "br",
+   "name": "Bihar",
+   "acs": 243,
+   "pcs": 40,
+   "ceo": "https://ceoelection.bihar.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2020",
+     "level": "f20",
+     "files": 243,
+     "bytes": 1135018333,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 235,
+      "text": 8
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2025",
+     "level": "f20",
+     "files": 243,
+     "bytes": 1663334397,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 145,
+      "text": 98
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2026",
+     "level": "some",
+     "files": 1,
+     "bytes": 8838229,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 1,
+     "bytes": 488677,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 10,
+     "bytes": 407055,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 10
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 7,
+     "bytes": 2300551,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 7
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 2,
+     "bytes": 13778111,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 4,
+     "bytes": 14251829,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 4
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 5,
+     "bytes": 37414934,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 4,
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 283,
+     "bytes": 109269442,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 283
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 277,
+     "bytes": 1576731638,
+     "failed": 6,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 97,
+      "scan": 180
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 7,
+     "bytes": 21725603,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 7
+     }
+    }
+   ]
+  },
+  {
+   "code": "cg",
+   "name": "Chhattisgarh",
+   "acs": 90,
+   "pcs": 11,
+   "ceo": "https://ceochhattisgarh.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "f20",
+     "files": 1,
+     "bytes": 97547912,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2013",
+     "level": "f20",
+     "files": 1,
+     "bytes": 73167117,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 90,
+     "bytes": 247029184,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 90
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 90,
+     "bytes": 121378963,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 89,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "f20",
+     "files": 2,
+     "bytes": 5324122,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "f20",
+     "files": 1,
+     "bytes": 7576735,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 3,
+     "bytes": 2178109,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "f20",
+     "files": 1,
+     "bytes": 2539440,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "year_unknown",
+     "level": "f20",
+     "files": 2,
+     "bytes": 1442096,
+     "failed": 0,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 1,
+     "bytes": 164538587,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 1,
+     "bytes": 80519828,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 90,
+     "bytes": 189652720,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 90
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "both",
+     "files": 89,
+     "bytes": 240689995,
+     "failed": 1,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 82,
+      "text": 6,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2011",
+     "level": "f20",
+     "files": 1,
+     "bytes": 20063447,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ga",
+   "name": "Goa",
+   "acs": 40,
+   "pcs": 2,
+   "ceo": "https://ceo.goa.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "1967",
+     "level": "f20",
+     "files": 1,
+     "bytes": 52139,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1972",
+     "level": "f20",
+     "files": 1,
+     "bytes": 39030,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1977",
+     "level": "f20",
+     "files": 1,
+     "bytes": 35298,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1980",
+     "level": "f20",
+     "files": 1,
+     "bytes": 41645,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1984",
+     "level": "f20",
+     "files": 1,
+     "bytes": 48048,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1989",
+     "level": "f20",
+     "files": 1,
+     "bytes": 52105,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1994",
+     "level": "f20",
+     "files": 1,
+     "bytes": 57956,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "1999",
+     "level": "f20",
+     "files": 1,
+     "bytes": 46066,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2002",
+     "level": "f20",
+     "files": 1,
+     "bytes": 45033,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2007",
+     "level": "f20",
+     "files": 1,
+     "bytes": 100225,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2012",
+     "level": "f20",
+     "files": 40,
+     "bytes": 2189359,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 40
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2017",
+     "level": "f20",
+     "files": 40,
+     "bytes": 4711465,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 40
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2022",
+     "level": "f20",
+     "files": 40,
+     "bytes": 31581025,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 34,
+      "text": 6
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 1,
+     "bytes": 437372,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "some",
+     "files": 2,
+     "bytes": 3986678,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 4,
+     "bytes": 3830747,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 2,
+      "scan": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 4,
+     "bytes": 842341,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 4
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 2,
+     "bytes": 12485858,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 2,
+     "bytes": 12437401,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 2,
+     "bytes": 10771096,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    }
+   ]
+  },
+  {
+   "code": "guj",
+   "name": "Gujarat",
+   "acs": 182,
+   "pcs": 26,
+   "ceo": "https://ceo.gujarat.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2002",
+     "level": "f20",
+     "files": 182,
+     "bytes": 120661163,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 96,
+      "scan": 86
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2007",
+     "level": "f20",
+     "files": 182,
+     "bytes": 125322002,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 88,
+      "scan": 94
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2012",
+     "level": "f20",
+     "files": 182,
+     "bytes": 11140049,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 182
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2017",
+     "level": "f20",
+     "files": 182,
+     "bytes": 166348327,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 164,
+      "scan": 18
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2022",
+     "level": "f20",
+     "files": 182,
+     "bytes": 34010173,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 182
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2009",
+     "level": "some",
+     "files": 6,
+     "bytes": 3730977,
+     "failed": 1,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 6
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2010",
+     "level": "some",
+     "files": 2,
+     "bytes": 460782,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 1,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2011",
+     "level": "some",
+     "files": 1,
+     "bytes": 82597,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 1,
+     "bytes": 590515,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 5,
+     "bytes": 5801777,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 5
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 17,
+     "bytes": 5930030,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 15,
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "some",
+     "files": 2,
+     "bytes": 95195,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 1,
+     "bytes": 47087,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 10,
+     "bytes": 19330044,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 9,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 8,
+     "bytes": 1974618,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 8
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 1,
+     "bytes": 761364,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 5,
+     "bytes": 968387,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 5
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "some",
+     "files": 2,
+     "bytes": 422769,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2026",
+     "level": "some",
+     "files": 2,
+     "bytes": 281957,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 174,
+     "bytes": 315137795,
+     "failed": 8,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 107,
+      "scan": 67
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 182,
+     "bytes": 413990495,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 104,
+      "scan": 77,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 182,
+     "bytes": 85536105,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 167,
+      "scan": 15
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 182,
+     "bytes": 197656022,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 155,
+      "scan": 27
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 175,
+     "bytes": 170248045,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 162,
+      "scan": 13
+     }
+    }
+   ]
+  },
+  {
+   "code": "hr",
+   "name": "Haryana",
+   "acs": 90,
+   "pcs": 10,
+   "ceo": "https://ceoharyana.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2009",
+     "level": "f20",
+     "files": 90,
+     "bytes": 16238759,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 84,
+      "legacy": 3,
+      "scan": 3
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "f20",
+     "files": 90,
+     "bytes": 16562109,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 90
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2019",
+     "level": "f20",
+     "files": 90,
+     "bytes": 1198946617,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 88,
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2024",
+     "level": "f20",
+     "files": 90,
+     "bytes": 15607006,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 90
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 1,
+     "bytes": 5249634,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 1,
+     "bytes": 8696353,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 1,
+     "bytes": 3607698,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 1,
+     "bytes": 4843186,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 90,
+     "bytes": 11523760,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 83,
+      "legacy": 7
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 90,
+     "bytes": 48407467,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 86,
+      "scan": 4
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 90,
+     "bytes": 237838454,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "scan": 35,
+      "text": 55
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 90,
+     "bytes": 252606558,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 84,
+      "text": 6
+     }
+    }
+   ]
+  },
+  {
+   "code": "hp",
+   "name": "Himachal Pradesh",
+   "acs": 68,
+   "pcs": 4,
+   "ceo": "https://himachal.nic.in",
+   "elections": []
+  },
+  {
+   "code": "jh",
+   "name": "Jharkhand",
+   "acs": 81,
+   "pcs": 14,
+   "ceo": "https://ceojh.jharkhand.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "f20",
+     "files": 78,
+     "bytes": 194322056,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 71,
+      "scan": 7
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2019",
+     "level": "f20",
+     "files": 82,
+     "bytes": 25712171,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 82
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "some",
+     "files": 2,
+     "bytes": 212916,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "f20",
+     "files": 1,
+     "bytes": 494783,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 3,
+     "bytes": 22383173,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 4,
+     "bytes": 1142556,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 4
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 2,
+     "bytes": 366453,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 81,
+     "bytes": 48279270,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 81
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 14,
+     "bytes": 59814592,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 14
+     }
+    }
+   ]
+  },
+  {
+   "code": "kar",
+   "name": "Karnataka",
+   "acs": 224,
+   "pcs": 28,
+   "ceo": "https://ceo.karnataka.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "some",
+     "files": 208,
+     "bytes": 29675415,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 201,
+      "scan": 7
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2013",
+     "level": "f20",
+     "files": 223,
+     "bytes": 139256492,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 209,
+      "scan": 14
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 223,
+     "bytes": 85052821,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "scan": 12,
+      "text": 211
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 224,
+     "bytes": 348459347,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 219,
+      "text": 5
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "some",
+     "files": 203,
+     "bytes": 11228133,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 203
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 222,
+     "bytes": 236356581,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 221,
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 223,
+     "bytes": 21040327,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 223
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 224,
+     "bytes": 50046305,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 224
+     }
+    }
+   ]
+  },
+  {
+   "code": "kl",
+   "name": "Kerala",
+   "acs": 140,
+   "pcs": 20,
+   "ceo": "https://www.ceo.kerala.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2011",
+     "level": "f20",
+     "files": 138,
+     "bytes": 3323279,
+     "failed": 2,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 138
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2016",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 140,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "assembly",
+     "year": "2021",
+     "level": "f20",
+     "files": 140,
+     "bytes": 24294239,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 140
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2026",
+     "level": "f20",
+     "files": 140,
+     "bytes": 17927630,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 140
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "f20",
+     "files": 1,
+     "bytes": 65102,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "some",
+     "files": 1,
+     "bytes": 26532,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 1,
+     "bytes": 29181,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 1,
+     "bytes": 28321,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "some",
+     "files": 1,
+     "bytes": 180962,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 140,
+     "bytes": 20585148,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 128,
+      "scan": 12
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 140,
+     "bytes": 14722297,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 138,
+      "scan": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 140,
+     "bytes": 4465002,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 140
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 139,
+     "bytes": 18464102,
+     "failed": 1,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 139
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "year_unknown",
+     "level": "some",
+     "files": 7,
+     "bytes": 206145,
+     "failed": 0,
+     "ease": "",
+     "files_by_kind": {}
+    }
+   ]
+  },
+  {
+   "code": "mp",
+   "name": "Madhya Pradesh",
+   "acs": 230,
+   "pcs": 29,
+   "ceo": "https://ceoelection.mp.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 222,
+     "bytes": 1240430654,
+     "failed": 8,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 207,
+      "text": 15
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 230,
+     "bytes": 1119927363,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 184,
+      "text": 45,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "f20",
+     "files": 10,
+     "bytes": 15064863,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 10
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "f20",
+     "files": 4,
+     "bytes": 6314749,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "f20",
+     "files": 4,
+     "bytes": 9492351,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 4
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "f20",
+     "files": 2,
+     "bytes": 19464338,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "f20",
+     "files": 1,
+     "bytes": 189961,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 28,
+     "bytes": 141675460,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 27,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 4,
+     "bytes": 41468456,
+     "failed": 1,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 4
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "f20",
+     "files": 3,
+     "bytes": 22074908,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "some",
+     "files": 26,
+     "bytes": 154696687,
+     "failed": 3,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 19,
+      "text": 3,
+      "legacy": 4
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 228,
+     "bytes": 228467479,
+     "failed": 2,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 227,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "some",
+     "files": 22,
+     "bytes": 58665297,
+     "failed": 7,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 16,
+      "text": 5,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 29,
+     "bytes": 11639964,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 28,
+      "text": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "mah",
+   "name": "Maharashtra",
+   "acs": 288,
+   "pcs": 48,
+   "ceo": "https://ceoelection.maharashtra.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2009",
+     "level": "some",
+     "files": 155,
+     "bytes": 456383793,
+     "failed": 133,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 96,
+      "scan": 59
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "reading",
+     "files": 284,
+     "bytes": 278764851,
+     "failed": 4,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 270,
+      "scan": 14
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2019",
+     "level": "reading",
+     "files": 288,
+     "bytes": 1102603857,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 160,
+      "text": 128
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2024",
+     "level": "reading",
+     "files": 281,
+     "bytes": 1250408092,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 198,
+      "text": 83
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 278,
+     "bytes": 285976851,
+     "failed": 10,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 253,
+      "scan": 25
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "reading",
+     "files": 283,
+     "bytes": 457928321,
+     "failed": 5,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 248,
+      "scan": 35
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "reading",
+     "files": 288,
+     "bytes": 801505009,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 256,
+      "scan": 32
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "reading",
+     "files": 284,
+     "bytes": 979836955,
+     "failed": 4,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 159,
+      "text": 125
+     }
+    }
+   ]
+  },
+  {
+   "code": "mn",
+   "name": "Manipur",
+   "acs": 60,
+   "pcs": 2,
+   "ceo": "https://ceomanipur.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2002",
+     "level": "f20",
+     "files": 60,
+     "bytes": 2274419,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2007",
+     "level": "f20",
+     "files": 60,
+     "bytes": 4418488,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2012",
+     "level": "f20",
+     "files": 60,
+     "bytes": 3640080,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2017",
+     "level": "f20",
+     "files": 60,
+     "bytes": 15247261,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2022",
+     "level": "f20",
+     "files": 60,
+     "bytes": 3085404,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 2,
+     "bytes": 1806459,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 4,
+     "bytes": 4655201,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 1,
+      "scan": 3
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 59,
+     "bytes": 1590835,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 59
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 1,
+     "bytes": 77194,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 70,
+     "bytes": 43030806,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 59,
+      "text": 11
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 60,
+     "bytes": 1188004,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 60,
+     "bytes": 3382083,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    }
+   ]
+  },
+  {
+   "code": "ml",
+   "name": "Meghalaya",
+   "acs": 60,
+   "pcs": 2,
+   "ceo": "https://ceomeghalaya.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "f20",
+     "files": 60,
+     "bytes": 664338,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2013",
+     "level": "f20",
+     "files": 60,
+     "bytes": 3103140,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 60,
+     "bytes": 6266793,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 60,
+     "bytes": 5030669,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 59,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 2,
+     "bytes": 103911,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 2,
+     "bytes": 682660,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 1,
+     "bytes": 1408392,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 3,
+     "bytes": 161927,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 3
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 1,
+     "bytes": 780626,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 60,
+     "bytes": 765639,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 60,
+     "bytes": 1902766,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 62,
+     "bytes": 3609538,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 62
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 60,
+     "bytes": 696070,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 62,
+     "bytes": 5155306,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 60,
+      "scan": 2
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2016",
+     "level": "f20",
+     "files": 1,
+     "bytes": 28660,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "mz",
+   "name": "Mizoram",
+   "acs": 40,
+   "pcs": 1,
+   "ceo": "https://ceo.mizoram.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2003",
+     "level": "f20",
+     "files": 1,
+     "bytes": 2282759,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "f20",
+     "files": 1,
+     "bytes": 322226,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 8,
+     "bytes": 75245578,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 1,
+      "scan": 7
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2004",
+     "level": "f20",
+     "files": 1,
+     "bytes": 8293,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2005",
+     "level": "f20",
+     "files": 1,
+     "bytes": 1965925,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2006",
+     "level": "f20",
+     "files": 1,
+     "bytes": 25006,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "f20",
+     "files": 1,
+     "bytes": 676263,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 1,
+     "bytes": 1570172,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 1,
+     "bytes": 3545663,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 1,
+     "bytes": 333796,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "some",
+     "files": 1,
+     "bytes": 678642,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "nl",
+   "name": "Nagaland",
+   "acs": 60,
+   "pcs": 1,
+   "ceo": "https://ceo.nagaland.gov.in",
+   "elections": []
+  },
+  {
+   "code": "od",
+   "name": "Odisha",
+   "acs": 147,
+   "pcs": 21,
+   "ceo": "https://ceoodisha.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2004",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 147,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "assembly",
+     "year": "2009",
+     "level": "f20",
+     "files": 147,
+     "bytes": 8188721,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 147
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "f20",
+     "files": 147,
+     "bytes": 12706491,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 146,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2019",
+     "level": "f20",
+     "files": 147,
+     "bytes": 84959935,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 147
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2024",
+     "level": "f20",
+     "files": 147,
+     "bytes": 903474595,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 108,
+      "text": 39
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 1,
+     "bytes": 724649,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 2,
+     "bytes": 432343,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "f20",
+     "files": 1,
+     "bytes": 479203,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 2,
+     "bytes": 421879,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2023",
+     "level": "some",
+     "files": 2,
+     "bytes": 314352,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "some",
+     "files": 1,
+     "bytes": 263580,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 141,
+     "bytes": 6560740,
+     "failed": 6,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 140,
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 147,
+     "bytes": 6980033,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 147
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 147,
+     "bytes": 10840036,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 146,
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 147,
+     "bytes": 97441022,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 147
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 147,
+     "bytes": 466715425,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 65,
+      "scan": 82
+     }
+    }
+   ]
+  },
+  {
+   "code": "pb",
+   "name": "Punjab",
+   "acs": 117,
+   "pcs": 13,
+   "ceo": "https://ceopunjab.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2012",
+     "level": "f20",
+     "files": 119,
+     "bytes": 6297345,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 119
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2017",
+     "level": "f20",
+     "files": 119,
+     "bytes": 24114277,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 116,
+      "scan": 3
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2022",
+     "level": "f20",
+     "files": 119,
+     "bytes": 315535258,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 64,
+      "text": 55
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 1,
+     "bytes": 68052,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 1,
+     "bytes": 32323,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 2,
+     "bytes": 175990,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 1,
+     "bytes": 71690,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "some",
+     "files": 1,
+     "bytes": 69589,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 1,
+     "bytes": 5698725,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 4,
+     "bytes": 1211547,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 3,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "f20",
+     "files": 2,
+     "bytes": 2088303,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "some",
+     "files": 2,
+     "bytes": 345108,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 118,
+     "bytes": 3986820,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 118
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 118,
+     "bytes": 16372364,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 118
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 116,
+     "bytes": 297267319,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 95,
+      "text": 21
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 117,
+     "bytes": 117357061,
+     "failed": 1,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 117
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2017",
+     "level": "some",
+     "files": 10,
+     "bytes": 4191616,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 9,
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 9,
+     "bytes": 20214291,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 7,
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2023",
+     "level": "some",
+     "files": 9,
+     "bytes": 3971732,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 9
+     }
+    }
+   ]
+  },
+  {
+   "code": "rj",
+   "name": "Rajasthan",
+   "acs": 200,
+   "pcs": 25,
+   "ceo": "https://election.rajasthan.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2003",
+     "level": "f20",
+     "files": 198,
+     "bytes": 22144820,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 165,
+      "text": 33
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "f20",
+     "files": 199,
+     "bytes": 8263702,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 146,
+      "text": 53
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2013",
+     "level": "f20",
+     "files": 200,
+     "bytes": 436119395,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 69,
+      "legacy": 76,
+      "text": 55
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 200,
+     "bytes": 1217802717,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 128,
+      "text": 53,
+      "legacy": 19
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 200,
+     "bytes": 2323826564,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 157,
+      "text": 43
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 4,
+     "bytes": 12729094,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "f20",
+     "files": 1,
+     "bytes": 5229362,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 16,
+     "bytes": 32777110,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 8,
+      "legacy": 8
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 192,
+     "bytes": 7394907,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 56,
+      "legacy": 136
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "some",
+     "files": 200,
+     "bytes": 54590460,
+     "failed": 7,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 145,
+      "legacy": 55
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 200,
+     "bytes": 831922142,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 96,
+      "scan": 96,
+      "legacy": 8
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 200,
+     "bytes": 880150956,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 184,
+      "text": 16
+     }
+    }
+   ]
+  },
+  {
+   "code": "sk",
+   "name": "Sikkim",
+   "acs": 32,
+   "pcs": 1,
+   "ceo": "https://ceo.sikkim.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2009",
+     "level": "f20",
+     "files": 4,
+     "bytes": 545352,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 4
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "f20",
+     "files": 4,
+     "bytes": 426535,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 4
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2019",
+     "level": "both",
+     "files": 4,
+     "bytes": 14552493,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 4
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2024",
+     "level": "both",
+     "files": 6,
+     "bytes": 29687232,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 5,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2009",
+     "level": "f20",
+     "files": 1,
+     "bytes": 332855,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "f20",
+     "files": 1,
+     "bytes": 4127184,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "f20",
+     "files": 1,
+     "bytes": 650137,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "both",
+     "files": 3,
+     "bytes": 1304947,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 4,
+     "bytes": 506193,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 4
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 4,
+     "bytes": 456257,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 4
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "both",
+     "files": 1,
+     "bytes": 919436,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "both",
+     "files": 1,
+     "bytes": 4228614,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "tn",
+   "name": "Tamil Nadu",
+   "acs": 234,
+   "pcs": 39,
+   "ceo": "https://elections.tn.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2006",
+     "level": "f20",
+     "files": 232,
+     "bytes": 10557582,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 231,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2011",
+     "level": "f20",
+     "files": 234,
+     "bytes": 31125013,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 234
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2016",
+     "level": "both",
+     "files": 233,
+     "bytes": 41025785,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 233
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2021",
+     "level": "both",
+     "files": 234,
+     "bytes": 235090152,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 216,
+      "scan": 18
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2026",
+     "level": "both",
+     "files": 236,
+     "bytes": 246810555,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 225,
+      "scan": 11
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2011",
+     "level": "some",
+     "files": 1,
+     "bytes": 64112,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 3,
+     "bytes": 167124,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 3
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 1,
+     "bytes": 699840,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 2,
+     "bytes": 10696086,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "some",
+     "files": 3,
+     "bytes": 2871043,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 3
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2017",
+     "level": "some",
+     "files": 1,
+     "bytes": 1419222,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 24,
+     "bytes": 13477583,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 22,
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2023",
+     "level": "some",
+     "files": 1,
+     "bytes": 11173786,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 2,
+     "bytes": 11684091,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 1,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "some",
+     "files": 1,
+     "bytes": 1745718,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "some",
+     "files": 140,
+     "bytes": 118788457,
+     "failed": 94,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 119,
+      "scan": 21
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 234,
+     "bytes": 18620913,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 233,
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 266,
+     "bytes": 41325366,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 256,
+      "scan": 10
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "both",
+     "files": 273,
+     "bytes": 161733652,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 235,
+      "scan": 38
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "both",
+     "files": 273,
+     "bytes": 618879573,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "scan": 54,
+      "text": 219
+     }
+    }
+   ]
+  },
+  {
+   "code": "tel",
+   "name": "Telangana",
+   "acs": 119,
+   "pcs": 17,
+   "ceo": "https://ceotelangana.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2004",
+     "level": "f20",
+     "files": 293,
+     "bytes": 33603877,
+     "failed": 1,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 291,
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2009",
+     "level": "f20",
+     "files": 294,
+     "bytes": 20212897,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 293,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "f20",
+     "files": 119,
+     "bytes": 172395951,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 119
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "f20",
+     "files": 119,
+     "bytes": 1075023047,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 119
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 119,
+     "bytes": 99040203,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 119
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2004",
+     "level": "some",
+     "files": 2,
+     "bytes": 73752,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2005",
+     "level": "some",
+     "files": 2,
+     "bytes": 833190,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 1,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2006",
+     "level": "some",
+     "files": 1,
+     "bytes": 20044,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2008",
+     "level": "some",
+     "files": 15,
+     "bytes": 18237604,
+     "failed": 1,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 11,
+      "scan": 4
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2009",
+     "level": "some",
+     "files": 1,
+     "bytes": 46677,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2010",
+     "level": "some",
+     "files": 12,
+     "bytes": 2187283,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 12
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2011",
+     "level": "some",
+     "files": 2,
+     "bytes": 882654,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 25,
+     "bytes": 29607113,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 24,
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 1,
+     "bytes": 1185166,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "some",
+     "files": 2,
+     "bytes": 2867629,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 1,
+     "bytes": 8822976,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2020",
+     "level": "some",
+     "files": 1,
+     "bytes": 5953551,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 1,
+     "bytes": 10231223,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 1,
+     "bytes": 1296377,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "some",
+     "files": 1,
+     "bytes": 4482423,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 291,
+     "bytes": 12943170,
+     "failed": 3,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 288,
+      "scan": 3
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 255,
+     "bytes": 14667800,
+     "failed": 39,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 255
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 119,
+     "bytes": 235604917,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 117,
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 17,
+     "bytes": 1521743675,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 17
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 17,
+     "bytes": 939139551,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 11,
+      "text": 6
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2006",
+     "level": "some",
+     "files": 14,
+     "bytes": 953579,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 14
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2008",
+     "level": "some",
+     "files": 28,
+     "bytes": 837047,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 28
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2011",
+     "level": "some",
+     "files": 7,
+     "bytes": 437533,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 7
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 7,
+     "bytes": 16187707,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 7
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 1,
+     "bytes": 7172514,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 1,
+     "bytes": 10787723,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "tr",
+   "name": "Tripura",
+   "acs": 60,
+   "pcs": 2,
+   "ceo": "https://ceotripura.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2003",
+     "level": "f20",
+     "files": 1,
+     "bytes": 5984991,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "f20",
+     "files": 1,
+     "bytes": 5588649,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2013",
+     "level": "f20",
+     "files": 1,
+     "bytes": 6326025,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2018",
+     "level": "some",
+     "files": 2,
+     "bytes": 25763698,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2023",
+     "level": "f20",
+     "files": 1,
+     "bytes": 32168088,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2009",
+     "level": "some",
+     "files": 1,
+     "bytes": 65331,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 1,
+     "bytes": 1098173,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 1,
+     "bytes": 2053501,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 1,
+     "bytes": 1326984,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "some",
+     "files": 2,
+     "bytes": 1971100,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 1,
+     "bytes": 1061842,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 1,
+     "bytes": 24367376,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2023",
+     "level": "some",
+     "files": 1,
+     "bytes": 4091823,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 1,
+     "bytes": 1639032,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2026",
+     "level": "some",
+     "files": 1,
+     "bytes": 156415,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "1999",
+     "level": "f20",
+     "files": 1,
+     "bytes": 181547,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 1,
+     "bytes": 308213,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 1,
+     "bytes": 209017,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "some",
+     "files": 3,
+     "bytes": 7672547,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 3
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 1,
+     "bytes": 2125935,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2002",
+     "level": "some",
+     "files": 1,
+     "bytes": 128693,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "up",
+   "name": "Uttar Pradesh",
+   "acs": 403,
+   "pcs": 80,
+   "ceo": "https://ceouttarpradesh.nic.in",
+   "elections": [
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "some",
+     "files": 375,
+     "bytes": 911518595,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "scan": 132,
+      "text": 224,
+      "legacy": 19
+     }
+    }
+   ]
+  },
+  {
+   "code": "uk",
+   "name": "Uttarakhand",
+   "acs": 70,
+   "pcs": 5,
+   "ceo": "https://ceo.uk.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2002",
+     "level": "f20",
+     "files": 70,
+     "bytes": 6634957,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 69,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2007",
+     "level": "f20",
+     "files": 69,
+     "bytes": 6103962,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 58,
+      "text": 10,
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2012",
+     "level": "f20",
+     "files": 70,
+     "bytes": 4860478,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 69,
+      "legacy": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2017",
+     "level": "both",
+     "files": 70,
+     "bytes": 23262277,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 70
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2022",
+     "level": "both",
+     "files": 70,
+     "bytes": 331291072,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 70
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2002",
+     "level": "some",
+     "files": 1,
+     "bytes": 1211074,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2005",
+     "level": "some",
+     "files": 1,
+     "bytes": 32052,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 1,
+     "bytes": 4202494,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2013",
+     "level": "some",
+     "files": 1,
+     "bytes": 79161,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2014",
+     "level": "some",
+     "files": 3,
+     "bytes": 10821589,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2015",
+     "level": "some",
+     "files": 1,
+     "bytes": 346950,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2018",
+     "level": "some",
+     "files": 1,
+     "bytes": 10222180,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "some",
+     "files": 1,
+     "bytes": 1181938,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 1,
+     "bytes": 105351,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2022",
+     "level": "some",
+     "files": 1,
+     "bytes": 4630101,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2024",
+     "level": "some",
+     "files": 4,
+     "bytes": 11789930,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 4
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 77,
+     "bytes": 4133311,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 8,
+      "legacy": 69
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 70,
+     "bytes": 3274199,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 68,
+      "text": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 75,
+     "bytes": 6465467,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 75
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "both",
+     "files": 75,
+     "bytes": 326456627,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 74,
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "both",
+     "files": 75,
+     "bytes": 239030243,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 75
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2002",
+     "level": "some",
+     "files": 13,
+     "bytes": 24998374,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 13
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2008",
+     "level": "some",
+     "files": 19,
+     "bytes": 716054,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 19
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2012",
+     "level": "some",
+     "files": 14,
+     "bytes": 993687,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "legacy": 14
+     }
+    }
+   ]
+  },
+  {
+   "code": "wb",
+   "name": "West Bengal",
+   "acs": 294,
+   "pcs": 42,
+   "ceo": "https://ceowestbengal.wb.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2016",
+     "level": "f20",
+     "files": 294,
+     "bytes": 605433315,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 220,
+      "text": 74
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2021",
+     "level": "f20",
+     "files": 292,
+     "bytes": 1844936283,
+     "failed": 2,
+     "ease": "hard",
+     "files_by_kind": {
+      "text": 108,
+      "scan": 184
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2026",
+     "level": "f20",
+     "files": 293,
+     "bytes": 587178939,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 253,
+      "text": 40
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2021",
+     "level": "some",
+     "files": 3,
+     "bytes": 26938209,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 3
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2025",
+     "level": "f20",
+     "files": 1,
+     "bytes": 7450617,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 42,
+     "bytes": 1579686205,
+     "failed": 1,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 28,
+      "text": 14
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 43,
+     "bytes": 1744042589,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 33,
+      "text": 10
+     }
+    }
+   ]
+  },
+  {
+   "code": "an",
+   "name": "Andaman & Nicobar Islands",
+   "acs": 0,
+   "pcs": 1,
+   "ceo": "https://old.eci.gov.in/statistical-report/link-to-form-20/",
+   "elections": [
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    }
+   ]
+  },
+  {
+   "code": "ch",
+   "name": "Chandigarh",
+   "acs": 0,
+   "pcs": 1,
+   "ceo": "https://ceochandigarh.gov.in",
+   "elections": [
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 1,
+     "bytes": 20473214,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "both",
+     "files": 1,
+     "bytes": 17220178,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "dd",
+   "name": "Dadra & Nagar Haveli and Daman & Diu",
+   "acs": 0,
+   "pcs": 2,
+   "ceo": "https://ceodaman.nic.in",
+   "elections": [
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 1,
+     "bytes": 76915,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 1,
+     "bytes": 3798774,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 1,
+     "bytes": 3615445,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 1,
+     "bytes": 5756958,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 2,
+     "bytes": 11644217,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    }
+   ]
+  },
+  {
+   "code": "dl",
+   "name": "Delhi",
+   "acs": 70,
+   "pcs": 7,
+   "ceo": "https://ceodelhi.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2020",
+     "level": "f20",
+     "files": 70,
+     "bytes": 10033692,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 70
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2025",
+     "level": "f20",
+     "files": 71,
+     "bytes": 317049183,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 68,
+      "text": 3
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "some",
+     "files": 6,
+     "bytes": 180470553,
+     "failed": 1,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 6
+     }
+    }
+   ]
+  },
+  {
+   "code": "jk",
+   "name": "Jammu & Kashmir",
+   "acs": 90,
+   "pcs": 5,
+   "ceo": "https://ceojk.nic.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2002",
+     "level": "f20",
+     "files": 8,
+     "bytes": 1383424,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 8
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2008",
+     "level": "f20",
+     "files": 15,
+     "bytes": 2434048,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 15
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2014",
+     "level": "f20",
+     "files": 22,
+     "bytes": 6169600,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 22
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2005",
+     "level": "f20",
+     "files": 1,
+     "bytes": 50688,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2007",
+     "level": "f20",
+     "files": 1,
+     "bytes": 88064,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "f20",
+     "files": 1,
+     "bytes": 179712,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "1998",
+     "level": "f20",
+     "files": 1,
+     "bytes": 49664,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 7,
+     "bytes": 1064960,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 7
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 13,
+     "bytes": 4688896,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 13
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "some",
+     "files": 17,
+     "bytes": 19399680,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 17
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 6,
+     "bytes": 5742210,
+     "failed": 0,
+     "ease": "easy",
+     "files_by_kind": {
+      "table": 6
+     }
+    },
+    {
+     "election": "parliament_bye",
+     "year": "2017",
+     "level": "f20",
+     "files": 1,
+     "bytes": 418479,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ld",
+   "name": "Lakshadweep",
+   "acs": 0,
+   "pcs": 1,
+   "ceo": "https://ceolakshadweep.gov.in",
+   "elections": [
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "nofile",
+     "files": 0,
+     "bytes": 0,
+     "failed": 1,
+     "ease": "",
+     "files_by_kind": {}
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "both",
+     "files": 2,
+     "bytes": 2382547,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1,
+      "text": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "py",
+   "name": "Puducherry",
+   "acs": 30,
+   "pcs": 1,
+   "ceo": "https://ceopuducherry.py.gov.in",
+   "elections": [
+    {
+     "election": "assembly",
+     "year": "2006",
+     "level": "f20",
+     "files": 1,
+     "bytes": 226423,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2011",
+     "level": "f20",
+     "files": 1,
+     "bytes": 498580,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2016",
+     "level": "f20",
+     "files": 1,
+     "bytes": 3989315,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2021",
+     "level": "f20",
+     "files": 1,
+     "bytes": 23658786,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly",
+     "year": "2026",
+     "level": "f20",
+     "files": 1,
+     "bytes": 12692677,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2011",
+     "level": "f20",
+     "files": 1,
+     "bytes": 560369,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2016",
+     "level": "f20",
+     "files": 1,
+     "bytes": 1222051,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "assembly_bye",
+     "year": "2019",
+     "level": "f20",
+     "files": 2,
+     "bytes": 554739,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 2
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2004",
+     "level": "f20",
+     "files": 1,
+     "bytes": 245125,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2009",
+     "level": "f20",
+     "files": 1,
+     "bytes": 279910,
+     "failed": 0,
+     "ease": "medium",
+     "files_by_kind": {
+      "text": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2014",
+     "level": "f20",
+     "files": 1,
+     "bytes": 4786048,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2019",
+     "level": "f20",
+     "files": 1,
+     "bytes": 4721137,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    },
+    {
+     "election": "parliament",
+     "year": "2024",
+     "level": "f20",
+     "files": 1,
+     "bytes": 25669581,
+     "failed": 0,
+     "ease": "hard",
+     "files_by_kind": {
+      "scan": 1
+     }
+    }
+   ]
+  }
+ ]
+}
