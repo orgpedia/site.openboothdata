@@ -13,7 +13,10 @@ shows how far each has got, with a page per state giving constituencies covered,
 <meta name="twitter:title" content="About Open Booth Data: why we collect booth-wise election results"><meta name="twitter:description" content="Why and how we collect India&#x27;s Form 20 polling-station results and polling-station lists from every state&#x27;s Chief Electoral Officer, and turn them into open, checked tables.">
 <link rel="canonical" href="https://openboothdata.orgpedia.in/about.html">
 <meta property="og:url" content="https://openboothdata.orgpedia.in/about.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://openboothdata.orgpedia.in/assets/share.jpg"><meta name="twitter:image" content="https://openboothdata.orgpedia.in/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Booth Data: votes by polling station">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "About Open Booth Data", "publisher": {"@type": "Organization", "name": "Orgpedia Foundation", "url": "https://www.orgpedia.in/"}}</script>
 <style>
 :root{color-scheme:light;--t:#333;--h:#111827;--s:#4b5563;--f:#6b7280;--b:#e5e7eb;--a:#2563eb;--blue:#3b82f6;--bg:#f3f4f6;--th:#f9fafb}
@@ -40,6 +43,8 @@ h2{font-size:20px;margin:40px 0 8px}h3{font-size:16px;margin:24px 0 6px}
 .stat{background:#fff;border:1px solid var(--b);border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.stat b{display:block;font-size:24px}
 .stat span{font-size:13px;color:var(--s)}
 .goal{font-size:15px;margin:22px 0 8px}
+.wip{background:#fef3c7;border-bottom:1px solid #fde68a;color:#78350f;text-align:center;padding:9px 16px;font-size:15px}
+.wip b{font-weight:800;letter-spacing:.02em}
 .purpose{background:#fff;border:1px solid var(--b);border-left:4px solid var(--blue);border-radius:0;padding:14px 18px;margin:16px 0 18px;max-width:860px}
 .purpose p{margin:0;font-size:15.5px;color:var(--t)}.purpose a{font-weight:600}
 main ol{padding-left:22px}main li{margin:6px 0}main p{max-width:760px}
@@ -53,10 +58,11 @@ border-radius:5px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-w
 .m.none{border-style:dashed;color:#94a3b8}
 .m.nofile{border-color:#fecaca;color:#b91c1c}
 .m.some{background:#fef3c7;border-color:#fde68a;color:#92400e}
-.m.f20{background:#dcfce7;border-color:#bbf7d0;color:#166534}
-.m.both{background:#86efac;border-color:#4ade80;color:#14532d}
-.m.reading{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
-.m.ready{background:#15803d;border-color:#15803d;color:#fff}
+.m.full{background:#bbf7d0;border-color:#4ade80;color:#14532d}
+.pr{position:absolute;bottom:-5px;right:-5px;width:12px;height:12px;border-radius:2px;border:1.5px solid #fff;font-size:8px;line-height:9px;color:#fff;text-align:center}
+.pr.read{background:#2563eb}.pr.checked{background:#15803d}
+.ps{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px}
+.ps.table{background:#bbf7d0;color:#14532d}.ps.pdf{background:#fef3c7;color:#92400e}
 .wrapx{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
@@ -70,8 +76,8 @@ tfoot th,tfoot td{background:var(--th);font-size:13px}
 .dash{color:#cbd5e1}
 .bar{margin:10px 0}.bl{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:4px}
 .bt{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#e5e7eb}
-.seg.none{background:#f1f5f9}.seg.nofile{background:#fecaca}.seg.some{background:#fde68a}.seg.f20{background:#bbf7d0}
-.seg.both{background:#4ade80}.seg.reading{background:#93c5fd}.seg.ready{background:#15803d}
+.seg.none{background:#f1f5f9}.seg.nofile{background:#fecaca}.seg.some{background:#fde68a}.seg.full{background:#4ade80}
+
 .ease{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .ease.easy{background:#f0fdf4;color:#15803d}.ease.medium{background:#fffbeb;color:#92400e}.ease.hard{background:#fef2f2;color:#b91c1c}
 .note{border-left:3px solid #fde68a;background:#fffbeb;padding:8px 12px;margin:14px 0;font-size:14px;border-radius:0}
@@ -86,6 +92,7 @@ footer{margin-top:48px;border-top:1px solid var(--b);padding-top:14px;font-size:
 alt="Orgpedia" width="201" height="45"><span>Open Booth Data · votes by polling station</span></span></a>
 <nav><a href="index.html#grid">States</a><a href="index.html#marks">The marks</a><a href="about.html">About</a>
 <a href="https://www.orgpedia.in/">Orgpedia</a></nav></div></header>
+<div class="wip" role="note"><b>WORK IN PROGRESS.</b> We are still collecting and reading the files, so these numbers change as we go and nothing here is final yet.</div>
 <main><h1>About Open Booth Data</h1>
 <p class="lede">An open project to collect India's polling-station results, the Form 20s, for every Lok Sabha and
 assembly election, with the list of polling stations, and to publish them as tables anyone can use.</p>
@@ -150,5 +157,5 @@ which records how pages are used (clicks and scrolling, with text masked) and ma
 <p>Open Booth Data is a project of the Orgpedia Foundation, which turns Indian government documents into open
 data.</p>
 <footer>A project of <a href="https://www.orgpedia.in/">Orgpedia Foundation</a> · from each state's Chief Electoral Officer (CEO) site · <a href="about.html">About this
-project</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · updated 21 Dec 2026, 19:18 IST · constituency counts: Wikipedia, December 2026 (assembly
+project</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · updated 22 Dec 2026, 16:50 IST · constituency counts: Wikipedia, December 2026 (assembly
 seats without nominated members; Lok Sabha constituencies)</footer></main><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b85edc4572c043af92b015af368219ba"}'></script><script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwhn7znpzy");</script></body></html>

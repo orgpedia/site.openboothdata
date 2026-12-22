@@ -53,10 +53,10 @@ STATES = {
     "wb": ("West Bengal", "state"),
     "an": ("Andaman & Nicobar Islands", "ut"), "ch": ("Chandigarh", "ut"),
     "dd": ("Dadra & Nagar Haveli and Daman & Diu", "ut"), "dl": ("Delhi", "ut"),
-    "jk": ("Jammu & Kashmir", "ut"), "ld": ("Lakshadweep", "ut"), "py": ("Puducherry", "ut"),
+    "jk": ("Jammu & Kashmir", "ut"), "la": ("Ladakh", "ut"), "ld": ("Lakshadweep", "ut"), "py": ("Puducherry", "ut"),
 }
 # Union territories without an assembly: Lok Sabha only.
-NO_ASSEMBLY = {"an", "ch", "dd", "ld"}
+NO_ASSEMBLY = {"an", "ch", "dd", "ld", "la"}
 
 # What we know about gaps, shown beside the state. Edit freely.
 NOTES = {
@@ -94,7 +94,7 @@ PS_SOURCE = {
     "jh": ("none", "only the 2003 list is published"), "ar": ("none", "only the 2006 roll is published"),
     "hr": ("none", "no list published"), "jk": ("none", "no list published"), "ml": ("none", "no list published"),
     "mz": ("none", "no list published"), "tr": ("none", "no list published"), "py": ("none", "no list published"),
-    "an": ("none", "no list published"), "mah": ("xlsx", "the CEO's list page, an Excel list per constituency (download_ps)"),
+    "an": ("none", "no list published"), "la": ("none", "not looked at yet"), "mah": ("xlsx", "the CEO's list page, an Excel list per constituency (download_ps)"),
 }
 
 
@@ -114,6 +114,7 @@ def year_key(y):
 # ----------------------------------------------------------------- what each state is (December 20)
 # The CEO's site and its Form 20 page, from each state's download_pdfs.py (the page the downloads were read from)
 CEO = {
+    "la": ("https://ceo.ladakh.gov.in", ""),
     "an": ("https://old.eci.gov.in/statistical-report/link-to-form-20/", "ECI (no CEO site of its own)"),
     "ap": ("https://ceoandhra.nic.in", "https://ceoandhra.nic.in/ceoap_new/ceo/form20_ac.html"),
     "ar": ("https://ceoarunachal.nic.in", "https://ceoarunachal.nic.in/"),
@@ -153,11 +154,11 @@ CEO = {
 # Elected seats now (Wikipedia, December 2026: the assemblies' members less the nominated ones; the Lok Sabha's
 # constituencies). The union territories without an assembly: 0. Jammu and Kashmir had 87 before 2022's delimitation;
 # Andhra Pradesh 294 before Telangana (2014).
-ACS = {"an": 0, "ap": 175, "ar": 60, "as": 126, "br": 243, "cg": 90, "ch": 0, "dd": 0, "dl": 70, "ga": 40,
+ACS = {"la": 0, "an": 0, "ap": 175, "ar": 60, "as": 126, "br": 243, "cg": 90, "ch": 0, "dd": 0, "dl": 70, "ga": 40,
        "guj": 182, "hp": 68, "hr": 90, "jh": 81, "jk": 90, "kar": 224, "kl": 140, "ld": 0, "mah": 288, "ml": 60,
        "mn": 60, "mp": 230, "mz": 40, "nl": 60, "od": 147, "pb": 117, "py": 30, "rj": 200, "sk": 32, "tel": 119,
        "tn": 234, "tr": 60, "uk": 70, "up": 403, "wb": 294}
-PCS = {"an": 1, "ap": 25, "ar": 2, "as": 14, "br": 40, "cg": 11, "ch": 1, "dd": 2, "dl": 7, "ga": 2, "guj": 26,
+PCS = {"la": 1, "an": 1, "ap": 25, "ar": 2, "as": 14, "br": 40, "cg": 11, "ch": 1, "dd": 2, "dl": 7, "ga": 2, "guj": 26,
        "hp": 4, "hr": 10, "jh": 14, "jk": 5, "kar": 28, "kl": 20, "ld": 1, "mah": 48, "ml": 2, "mn": 2, "mp": 29,
        "mz": 1, "nl": 1, "od": 21, "pb": 13, "py": 1, "rj": 25, "sk": 1, "tel": 17, "tn": 39, "tr": 2, "uk": 5,
        "up": 80, "wb": 42}
@@ -284,19 +285,21 @@ def count_stations(states, cache):
 
 # ----------------------------------------------------------------- how far each election has got (December 21)
 # One mark per election, for both datasets together. The steps, lowest first:
-LEVELS = [
+AVAIL = [  # is it there? the box's colour
     # code, mark, short name, what it means
-    ("none", "", "Not collected yet", "We have not collected this election's files yet."),
-    ("nofile", "×", "No files from the site", "The CEO's site listed files but gave none (dead links or a site that is down)."),
+    ("none", "", "Not collected yet", "We have not collected this election's Form 20s yet."),
+    ("nofile", "×", "Site gave no files", "The CEO's site lists Form 20s for it, but the links are dead or the site is down."),
     ("some", "½", "Some Form 20s", "Form 20s for some constituencies, not all."),
-    ("f20", "✓", "All Form 20s", "A Form 20 for every constituency. No polling-station list for this election yet."),
-    ("both", "✓✓", "Form 20s and polling stations", "A Form 20 for every constituency, and the list of polling stations."),
-    ("reading", "↻", "Being read", "The Form 20s are being read into tables; some still fail their own arithmetic checks."),
-    ("ready", "✓", "Ready to use", "Read into tables that pass their checks, and published."),
+    ("full", "✓", "Every Form 20", "A Form 20 for every constituency (or every file the site lists)."),
 ]
-LEVEL = {c: i for i, (c, *_ ) in enumerate(LEVELS)}
-LEVEL_NAME = {c: n for c, _, n, _ in LEVELS}
-LEVEL_MARK = {c: m for c, m, _, _ in LEVELS}
+AV = {c: i for i, (c, *_ ) in enumerate(AVAIL)}
+AV_NAME = {c: n for c, _, n, _ in AVAIL}
+AV_MARK = {c: m for c, m, _, _ in AVAIL}
+PROC = [  # what has been done with it: a small square on the box
+    ("read", "Read into tables", "The Form 20s have been read into tables; some still fail their own arithmetic."),
+    ("checked", "Read, and the numbers add up", "Read into tables whose rows and columns add up to the Form's own totals."),
+]
+PROC_NAME = {c: n for c, n, _ in PROC}
 LS_YEARS = ["2024", "2019", "2014", "2009", "2004"]
 AE_SHOWN = 4  # the last four assembly elections of each state
 HOUSE_NAME = {"parliament": "Lok Sabha", "assembly": "Assembly", "parliament_bye": "Lok Sabha by-election",
@@ -424,8 +427,48 @@ PUBLIC_NOTES = {
 
 
 # ------------------------------------------------- what has been read (each repository's flow)
+CACHE = {}
+
+
+def _unzstd(path):
+    """A .zst file's bytes: with Python's own zstd (3.14+), the zstandard package, or the zstd command."""
+    try:
+        from compression import zstd
+        return zstd.decompress(path.read_bytes())
+    except ImportError:
+        pass
+    try:
+        import zstandard
+        return zstandard.ZstdDecompressor().decompressobj().decompress(path.read_bytes())
+    except ImportError:
+        pass
+    import subprocess
+    return subprocess.run(["zstd", "-dc", str(path)], capture_output=True, check=True).stdout
+
+
+def _station_rows(status_path):
+    """(station rows, rows that add up) from a GovDoc file's f20:rows_checked; cached by the file's size and time."""
+    doc = status_path.with_name(status_path.name.replace(".status.json", ".govdoc.json.zst"))
+    try:
+        s_ = doc.stat()
+    except OSError:
+        return 0, 0
+    rc, tag = CACHE.setdefault("rows", {}), f"{s_.st_size}:{int(s_.st_mtime)}"
+    hit = rc.get(doc.name)
+    if hit and hit[0] == tag:
+        return hit[1], hit[2]
+    try:
+        d = json.loads(_unzstd(doc))
+    except Exception:  # no zstd here: leave it for a machine that has one
+        return 0, 0
+    got = next((i.get("details") or {} for i in d.get("issues", []) if i.get("code") == "f20:rows_checked"), {})
+    rc[doc.name] = [tag, got.get("station_rows", 0), got.get("station_ok", 0)]
+    return rc[doc.name][1], rc[doc.name][2]
+
+
 def read_summary(st):
-    """{(election, year): {"n": Forms, "read": read, "clean": with no failed check}} from the flow's status records."""
+    """{(election, year): {"n", "read", "clean", "rows", "rows_ok"}} from the flow's status records: Forms read, those
+    with no failed check, and their polling-station rows (and those that add up)."""
     out = {}
     for f in (st["repo"] / "flow" / "form20" / "build_doc_" / "output").glob("*.status.json"):
         try:
@@ -433,12 +476,15 @@ def read_summary(st):
         except (OSError, ValueError):
             continue
         key = _part_key(d["name"].split(".")[1], HOUSE_OF)
-        r = out.setdefault(key, {"n": 0, "read": 0, "clean": 0})
+        r = out.setdefault(key, {"n": 0, "read": 0, "clean": 0, "rows": 0, "rows_ok": 0})
         r["n"] += 1
         if d.get("status") == "done":
             r["read"] += 1
             if not any(v.get("severity") == "error" for v in (d.get("issues") or {}).get("by_code", {}).values()):
                 r["clean"] += 1
+            n, ok = _station_rows(f)
+            r["rows"] += n
+            r["rows_ok"] += ok
     return out
 
 
@@ -486,7 +532,8 @@ def form20_cover(st, key):
     return c["files"], 0, "combined files"
 
 
-def level(st, key):
+def avail(st, key):
+    """Is it there: 'none', 'nofile', 'some' or 'full'."""
     c = st["cells"].get(key)
     if not c or (not c["files"] and not c["failed"]):
         return "none"
@@ -495,21 +542,24 @@ def level(st, key):
     n, of, _ = form20_cover(st, key)
     # combined files (by district, or one for the state) can't be counted by constituency until they are read:
     # complete when every file the site lists is on disk
-    full = (n / of >= 0.95) if of else not c["failed"]
+    return "full" if ((n / of >= 0.95) if of else not c["failed"]) else "some"
+
+
+def proc(st, key):
+    """What has been done with it: '', 'read' (at least half read) or 'checked' (95% add up)."""
     r = st["read"].get(key)
-    if r and r["read"] and (not of or r["read"] / of >= 0.5):  # being read: at least half of them
-        return "ready" if of and r["clean"] / of >= 0.95 else "reading"
-    if not full:
-        return "some"
-    return "both" if lists_for(st, key) else "f20"
+    n, of, _ = form20_cover(st, key)
+    if not (r and r["read"] and (not of or r["read"] / of >= 0.5)):
+        return ""
+    return "checked" if of and r["clean"] / of >= 0.95 else "read"
 
 
 def explain(st, key):
     """One line for a mark's tooltip, in plain words."""
-    lv = level(st, key)
+    av, pr = avail(st, key), proc(st, key)
     c = st["cells"].get(key) or {"files": 0, "failed": 0}
     house = HOUSE_NAME.get(key[0], key[0])
-    parts = [f"{house} {key[1]}: {LEVEL_NAME[lv]}."]
+    parts = [f"{house} {key[1]}: {AV_NAME[av]}" + (f"; {PROC_NAME[pr].lower()}." if pr else ".")]
     if c["files"]:
         n, of, what = form20_cover(st, key)
         parts.append(f"Form 20: {n:,} of {of:,} {what}." if of else
@@ -524,7 +574,8 @@ def explain(st, key):
         parts.append(f"Polling stations: list {list_title(*ls[0])}.")
     r = st["read"].get(key)
     if r and r["read"]:
-        parts.append(f"Read: {r['read']:,}; passing checks: {r['clean']:,}.")
+        parts.append(f"Read: {r['read']:,} Forms, {r['clean']:,} adding up"
+                     + (f"; {r['rows']:,} polling-station results." if r.get("rows") else "."))
     return " ".join(parts)
 
 
@@ -537,18 +588,22 @@ def cap(s):
     return s[:1].upper() + s[1:]
 
 
-def mark(lv, title="", year="", ocr=None):
+def mark(av, title="", year="", ocr=None, pr=""):
+    """An election's box: its colour says whether the Form 20s are there; a dot (top right) whether they are
+    scanned; a square (bottom right) whether they have been read, and whether the numbers add up."""
     y = f'<span class="yr">{e(year)}</span>' if year else ""
     dot = ""
     if ocr is not None and ocr > 0:
         dot = f'<span class="ocr {"most" if ocr >= 0.5 else "some"}" aria-hidden="true"></span>'
-    return (f'<span class="m {lv}" title="{e(title)}" aria-label="{e(title or LEVEL_NAME[lv])}">'
-            f'<span class="g" aria-hidden="true">{LEVEL_MARK[lv]}</span>{y}{dot}</span>')
+    sq = f'<span class="pr {pr}" aria-hidden="true">{"✓" if pr == "checked" else ""}</span>' if pr else ""
+    return (f'<span class="m {av}" title="{e(title)}" aria-label="{e(title or AV_NAME[av])}">'
+            f'<span class="g" aria-hidden="true">{AV_MARK[av]}</span>{y}{dot}{sq}</span>')
 
 
 def emark(st, key, year=""):
     """An election's mark, with its tooltip and OCR dot."""
-    return mark(level(st, key), explain(st, key), year, scanned_share(st["probe"].get((st["code"],) + key)))
+    return mark(avail(st, key), explain(st, key), year, scanned_share(st["probe"].get((st["code"],) + key)),
+                proc(st, key))
 
 
 def ae_years(st):
@@ -557,15 +612,17 @@ def ae_years(st):
 
 
 def legend():
-    items = "".join(f'<li>{mark(c)}<span><b>{e(n)}</b><span class="faint"> · {e(d)}</span></span></li>'
-                    for c, _, n, d in LEVELS)
-    dots = (f'<li><span class="m f20"><span class="g">✓</span><span class="ocr most"></span></span><span><b>Mostly '
-            f'scanned</b><span class="faint"> · most of the files are images (or Hindi in an old font) and have to be '
-            f'read by OCR</span></span></li>'
-            f'<li><span class="m f20"><span class="g">✓</span><span class="ocr some"></span></span><span><b>Some '
-            f'scanned</b><span class="faint"> · some files are images; no dot: every file has text, or is a '
-            f'spreadsheet</span></span></li>')
-    return f'<ul class="legend">{items}{dots}</ul>'
+    li = lambda m, name, what: f'<li>{m}<span><b>{e(name)}</b><span class="faint"> · {e(what)}</span></span></li>'
+    there = "".join(li(mark(c), n, d) for c, _, n, d in AVAIL)
+    done = (li(mark("full", ocr=0.6), "Mostly scanned", "a dot: most files are images, or Hindi in an old font, and "
+                "have to be read by OCR; a hollow dot: some are; no dot: every file has text, or is a spreadsheet")
+            + "".join(li(mark("full", pr=c), n, d) for c, n, d in PROC))
+    lists = (li('<span class="ps table">table</span>', "Polling-station list, as a table", "stations we can count")
+             + li('<span class="ps pdf">PDF</span>', "Polling-station list, as PDFs", "still to be read")
+             + li('<span class="dash">—</span>', "No list", "none published, or none found yet"))
+    return (f'<h3>Is it there? The colour of the box</h3><ul class="legend">{there}</ul>'
+            f'<h3>What is in it, and what has been done: the marks on the box</h3><ul class="legend">{done}</ul>'
+            f'<h3>The polling-station list: the last column</h3><ul class="legend">{lists}</ul>')
 
 
 def ceo_links(st, short=False):
@@ -590,35 +647,63 @@ def grid(states):
                          for y in ys) + '<td class="c"><span class="dash">—</span></td>' * (AE_SHOWN - len(ys))
         ut = ' <span class="ut">UT</span>' if st["kind"] == "ut" else ""
         rows.append(f'<tr><th scope="row"><a class="snm" href="{STATE_DIR}/{st["code"]}.html">{e(st["name"])}</a>{ut}'
-                    f'<div class="sub">{ACS.get(st["code"]) or "—"} ACs · {PCS.get(st["code"])} PCs</div></th>'
-                    f'{ls}<td class="gap"></td>{ae}</tr>')
+                    f'<div class="sub">{units_line(st)}</div></th>'
+                    f'{ls}<td class="gap"></td>{ae}<td class="gap"></td><td class="c">{ps_cell(st)}</td></tr>')
     tot = []
     for y in LS_YEARS:
-        n = sum(LEVEL[level(s, ("parliament", y))] >= LEVEL["f20"] for s in states)
+        n = sum(avail(s, ("parliament", y)) == "full" for s in states)
         tot.append(f'<td class="c"><b>{n}</b></td>')
     return (f'<table class="grid"><thead><tr><th rowspan="2" scope="col">State</th>'
             f'<th colspan="{len(LS_YEARS)}" class="grp">Lok Sabha</th><th class="gap"></th>'
-            f'<th colspan="{AE_SHOWN}" class="grp">Assembly · the last {AE_SHOWN}</th></tr>'
+            f'<th colspan="{AE_SHOWN}" class="grp">Assembly · the last {AE_SHOWN}</th><th class="gap"></th>'
+            f'<th rowspan="2" class="c">Polling-<br>station list</th></tr>'
             f'<tr>{head}<th class="gap"></th>' + '<th class="c faint">latest</th>' + '<th class="c faint"></th>' * (AE_SHOWN - 1)
-            + f'</tr></thead><tbody>{"".join(rows)}</tbody>'
+            + f'<th class="gap"></th></tr></thead><tbody>{"".join(rows)}</tbody>'
             f'<tfoot><tr><th scope="row">States with every Form 20</th>{"".join(tot)}<td class="gap"></td>'
-            f'<td colspan="{AE_SHOWN}"></td></tr></tfoot></table>')
+            f'<td colspan="{AE_SHOWN}"></td><td class="gap"></td>'
+            f'<td class="c"><b>{sum(1 for s in states if ps_latest(s))}</b></td></tr></tfoot></table>')
+
+
+def units_line(st):
+    acs, pcs = ACS.get(st["code"]) or 0, PCS.get(st["code"]) or 0
+    pc = f"{pcs} PC{'s' if pcs != 1 else ''}"
+    return f"{acs} ACs · {pc}" if acs else f"Lok Sabha only · {pc}"
+
+
+def ps_latest(st):
+    """The newest polling-station list with any file: (key, list), or None."""
+    ls = [(k, v) for k, v in ((st.get("ps") or {}).get("lists") or {}).items()
+          if v.get("csvs") or v.get("pdfs") or v.get("xlsx") or v.get("stations")]
+    return sorted(ls, key=lambda kv: list_sort(kv[0]))[0] if ls else None
+
+
+def ps_cell(st):
+    got = ps_latest(st)
+    if not got:
+        return '<span class="dash" title="No polling-station list yet">—</span>'
+    k, v = got
+    table = bool(v.get("stations"))
+    when = re.sub(r"\D.*", "", k[1]) if k[1][:4].isdigit() else ("now" if k[1] == "current" else k[1])
+    title = cap(list_title(k, v)) + (f": {v['stations']:,} stations" if table else ": PDFs, not yet counted")
+    return (f'<span class="ps {"table" if table else "pdf"}" title="{e(title)}">{"table" if table else "PDF"}</span>'
+            f'<div class="sub">{e(when)}</div>')
 
 
 def bars(states):
-    """One bar per Lok Sabha election and one for the latest assembly elections: states at each level."""
-    def bar(label, lvs):
-        n = len(lvs)
-        segs = "".join(f'<span class="seg {c}" style="width:{100 * lvs.count(c) / n:.2f}%" '
-                       f'title="{e(LEVEL_NAME[c])}: {lvs.count(c)}"></span>'
-                       for c, *_ in reversed(LEVELS) if lvs.count(c))
-        good = sum(LEVEL[x] >= LEVEL["f20"] for x in lvs)
-        return (f'<div class="bar"><div class="bl"><b>{e(label)}</b><span class="faint">{good} of {n} states have '
-                f'every Form 20</span></div><div class="bt">{segs}</div></div>')
-    out = [bar(f"Lok Sabha {y}", [level(s, ("parliament", y)) for s in states]) for y in LS_YEARS[:3]]
+    """One bar per Lok Sabha election and one for the latest assembly elections: are the Form 20s there?"""
+    def bar(label, items):
+        n = len(items)
+        avs = [avail(s, k) if k else "none" for s, k in items]
+        read = sum(bool(k) and proc(s, k) != "" for s, k in items)
+        segs = "".join(f'<span class="seg {c}" style="width:{100 * avs.count(c) / n:.2f}%" '
+                       f'title="{e(AV_NAME[c])}: {avs.count(c)}"></span>'
+                       for c, *_ in reversed(AVAIL) if avs.count(c))
+        return (f'<div class="bar"><div class="bl"><b>{e(label)}</b><span class="faint">{avs.count("full")} of {n} '
+                f'states have every Form 20 · {read} read into tables</span></div><div class="bt">{segs}</div></div>')
+    out = [bar(f"Lok Sabha {y}", [(s, ("parliament", y)) for s in states]) for y in LS_YEARS[:3]]
     ae = [s for s in states if s["code"] not in NO_ASSEMBLY]
     out.append(bar("Each state's latest assembly election",
-                   [level(s, ("assembly", ae_years(s)[0])) if ae_years(s) else "none" for s in ae]))
+                   [(s, ("assembly", ae_years(s)[0]) if ae_years(s) else None) for s in ae]))
     return "".join(out)
 
 
@@ -647,6 +732,8 @@ h2{font-size:20px;margin:40px 0 8px}h3{font-size:16px;margin:24px 0 6px}
 .stat{background:#fff;border:1px solid var(--b);border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.stat b{display:block;font-size:24px}
 .stat span{font-size:13px;color:var(--s)}
 .goal{font-size:15px;margin:22px 0 8px}
+.wip{background:#fef3c7;border-bottom:1px solid #fde68a;color:#78350f;text-align:center;padding:9px 16px;font-size:15px}
+.wip b{font-weight:800;letter-spacing:.02em}
 .purpose{background:#fff;border:1px solid var(--b);border-left:4px solid var(--blue);border-radius:0;padding:14px 18px;margin:16px 0 18px;max-width:860px}
 .purpose p{margin:0;font-size:15.5px;color:var(--t)}.purpose a{font-weight:600}
 main ol{padding-left:22px}main li{margin:6px 0}main p{max-width:760px}
@@ -660,10 +747,11 @@ border-radius:5px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-w
 .m.none{border-style:dashed;color:#94a3b8}
 .m.nofile{border-color:#fecaca;color:#b91c1c}
 .m.some{background:#fef3c7;border-color:#fde68a;color:#92400e}
-.m.f20{background:#dcfce7;border-color:#bbf7d0;color:#166534}
-.m.both{background:#86efac;border-color:#4ade80;color:#14532d}
-.m.reading{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
-.m.ready{background:#15803d;border-color:#15803d;color:#fff}
+.m.full{background:#bbf7d0;border-color:#4ade80;color:#14532d}
+.pr{position:absolute;bottom:-5px;right:-5px;width:12px;height:12px;border-radius:2px;border:1.5px solid #fff;font-size:8px;line-height:9px;color:#fff;text-align:center}
+.pr.read{background:#2563eb}.pr.checked{background:#15803d}
+.ps{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px}
+.ps.table{background:#bbf7d0;color:#14532d}.ps.pdf{background:#fef3c7;color:#92400e}
 .wrapx{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
@@ -677,8 +765,8 @@ tfoot th,tfoot td{background:var(--th);font-size:13px}
 .dash{color:#cbd5e1}
 .bar{margin:10px 0}.bl{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:4px}
 .bt{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#e5e7eb}
-.seg.none{background:#f1f5f9}.seg.nofile{background:#fecaca}.seg.some{background:#fde68a}.seg.f20{background:#bbf7d0}
-.seg.both{background:#4ade80}.seg.reading{background:#93c5fd}.seg.ready{background:#15803d}
+.seg.none{background:#f1f5f9}.seg.nofile{background:#fecaca}.seg.some{background:#fde68a}.seg.full{background:#4ade80}
+
 .ease{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .ease.easy{background:#f0fdf4;color:#15803d}.ease.medium{background:#fffbeb;color:#92400e}.ease.hard{background:#fef2f2;color:#b91c1c}
 .note{border-left:3px solid #fde68a;background:#fffbeb;padding:8px 12px;margin:14px 0;font-size:14px;border-radius:0}
@@ -698,7 +786,7 @@ SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 CF_BEACON = os.environ.get("CF_BEACON_TOKEN", "b85edc4572c043af92b015af368219ba")
 CLARITY_ID = os.environ.get("CLARITY_ID", "zwhn7znpzy")
 TWITTER = os.environ.get("TWITTER_HANDLE", "")  # e.g. @orgpedia, for twitter:site
-SHARE_IMAGE = "assets/share.png"  # 1200 x 630; used for link previews when the file is there
+SHARE_IMAGE = "assets/share.jpg"  # 1200 x 630; used for link previews when the file is there
 ORGPEDIA = {"@type": "Organization", "name": "Orgpedia Foundation", "url": "https://www.orgpedia.in/"}
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 SITE_NAME = "Open Booth Data"
@@ -717,7 +805,7 @@ def page(title, body, up="", desc="", path="index.html", ld=None):
         tags.append(f'<meta name="twitter:site" content="{e(TWITTER)}">')
     if url:
         tags += [f'<link rel="canonical" href="{e(url)}">', f'<meta property="og:url" content="{e(url)}">']
-    if SITE_URL and (ASSETS / "share.png").exists():
+    if SITE_URL and (ASSETS / SHARE_IMAGE.split("/")[-1]).exists():
         img = f"{SITE_URL}/{SHARE_IMAGE}"
         tags += ['<meta name="twitter:card" content="summary_large_image">',
                  f'<meta property="og:image" content="{e(img)}"><meta name="twitter:image" content="{e(img)}">',
@@ -749,6 +837,7 @@ shows how far each has got, with a page per state giving constituencies covered,
 alt="Orgpedia" width="201" height="45"><span>Open Booth Data · votes by polling station</span></span></a>
 <nav><a href="{up}index.html#grid">States</a><a href="{up}index.html#marks">The marks</a><a href="{up}about.html">About</a>
 <a href="https://www.orgpedia.in/">Orgpedia</a></nav></div></header>
+<div class="wip" role="note"><b>WORK IN PROGRESS.</b> We are still collecting and reading the files, so these numbers change as we go and nothing here is final yet.</div>
 <main>{body}
 <footer>A project of <a href="https://www.orgpedia.in/">{PUBLISHER}</a> · from each state's Chief Electoral Officer (CEO) site · <a href="{up}about.html">About this
 project</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · updated {datetime.now(IST):%d %b %Y, %H:%M} IST · constituency counts: Wikipedia, December 2026 (assembly
@@ -831,8 +920,10 @@ def render_index(states):
     stations = sum((s.get("ps") or {}).get("stations", 0) for s in states)
     with_ps = sum(1 for s in states if (s.get("ps") or {}).get("lists"))
     elections = [(s, k) for s in states for k in s["cells"] if k[0] in ("parliament", "assembly")]
-    full = sum(LEVEL[level(s, k)] >= LEVEL["f20"] for s, k in elections)
-    ready = sum(level(s, k) == "ready" for s, k in elections)
+    full = sum(avail(s, k) == "full" for s, k in elections)
+    parsed = [(s, k) for s, k in elections if proc(s, k)]
+    rows = sum((s["read"].get(k) or {}).get("rows", 0) for s, k in parsed)
+    rows_ok = sum((s["read"].get(k) or {}).get("rows_ok", 0) for s, k in parsed)
     body = f"""
 <h1>Votes by polling station, for every election in India</h1>
 {PURPOSE}
@@ -842,22 +933,24 @@ polling station, and the <b>list of polling stations</b>, which says where each 
 <div class="stat"><b>{len(states)}</b><span>states and union territories</span></div>
 <div class="stat"><b>{files:,}</b><span>Form 20 files collected</span></div>
 <div class="stat"><b>{full:,}</b><span>elections with every Form 20</span></div>
-<div class="stat"><b>{stations:,}</b><span>polling stations listed, in {with_ps} states</span></div>
-<div class="stat"><b>{ready}</b><span>elections ready to use</span></div>
+<div class="stat"><b>{len(parsed)}</b><span>elections read into tables</span></div>
+<div class="stat"><b>{rows:,}</b><span>polling-station results read from Form 20s{f", {rows_ok / rows:.0%} add up" if rows else ""}</span></div>
+<div class="stat"><b>{stations:,}</b><span>polling stations in the latest lists, in {with_ps} states</span></div>
 </div>
 <h2>Progress</h2>
 {bars(states)}
 <h2 id="grid">Every state, election by election</h2>
-<p class="goal">Each mark is one election. <b>Our goal is to make every mark dark green</b>: every Form 20 and
-the polling-station list, read into checked tables. Click a state for the details.</p>
+<p class="goal">Each box is one election. <b>Its colour says only whether the Form 20s are there</b>: green, every
+one; yellow, some; empty, none yet. The small marks on a box say what is in the files and what has been done with
+them. The last column is each state's latest polling-station list. Click a state for the details.</p>
 <div class="wrapx">{grid(states)}</div>
 <h2 id="marks">What the marks mean</h2>
-<p class="faint" style="font-size:14px;margin:0">From lowest to highest. Hover over a mark for its numbers.</p>
+<p class="faint" style="font-size:14px;margin:0">Hover over a box for its numbers.</p>
 {legend()}
 <p class="faint" style="font-size:14px">A Form 20 is counted for a constituency when its file is on disk; "every"
 means 95% of the constituencies or more. Where a state publishes combined files (one per district, or one for the
-state), "every" means every file its site lists. A polling-station list goes with an election when it was published for that
-election, or is a roll revision of that year or the year before. Only Lok Sabha elections from 2004 and each
+state), "every" means every file its site lists. "Read" means at least half of an election's Form 20s are in
+tables; "the numbers add up" means 95% of them pass their own arithmetic. Only Lok Sabha elections from 2004 and each
 state's last {AE_SHOWN} assembly elections are shown here; the state pages have the rest, and the by-elections.</p>
 """
     desc = ("Booth-wise election results (Form 20) and polling-station lists for every Lok Sabha and assembly "
@@ -906,7 +999,7 @@ def election_rows(st, houses):
     rows = []
     for k in keys:
         c = st["cells"][k]
-        lv = level(st, k)
+        av, pr = avail(st, k), proc(st, k)
         n, of, what = form20_cover(st, k)
         if c["files"]:
             cover = (f"{n:,} of {of:,}<div class='sub'>{what}</div>" if of else
@@ -927,10 +1020,11 @@ def election_rows(st, houses):
         else:
             psl = '<span class="faint">—</span>'
         r = st["read"].get(k)
-        rd = (f"{r['read']:,} read<div class='sub'>{r['clean']:,} pass every check</div>" if r and r["read"]
-              else '<span class="faint">not yet</span>')
+        rd = (f"{r['read']:,} read<div class='sub'>{r['clean']:,} pass every check"
+              + (f"<br>{r['rows']:,} polling-station results, {r['rows_ok'] / r['rows']:.0%} add up" if r.get("rows") else "")
+              + "</div>" if r and r["read"] else '<span class="faint">not yet</span>')
         rows.append(f'<tr><td>{emark(st, k)}</td><th scope="row">{e(HOUSE_NAME.get(k[0], k[0]))} '
-                    f'{e(k[1].replace("year_unknown", "(year not known)"))}<div class="sub">{e(LEVEL_NAME[lv])}</div></th>'
+                    f'{e(k[1].replace("year_unknown", "(year not known)"))}<div class="sub">{e(AV_NAME[av])}{(" · " + e(PROC_NAME[pr].lower())) if pr else ""}</div></th>'
                     f'<td class="num">{cover}</td><td class="sub">{e(size)}</td><td>{ez}</td><td>{psl}</td><td>{rd}</td></tr>')
     return rows
 
@@ -951,8 +1045,8 @@ def summary(st):
         if not keys:
             out.append(f"We have no {word} Form 20s yet.")
             continue
-        full = sorted((k[1] for k in keys if LEVEL[level(st, k)] >= LEVEL["f20"]), reverse=True)
-        some = sorted((k[1] for k in keys if level(st, k) == "some"), reverse=True)
+        full = sorted((k[1] for k in keys if avail(st, k) == "full"), reverse=True)
+        some = sorted((k[1] for k in keys if avail(st, k) == "some"), reverse=True)
         s = f"Every Form 20 for {len(full)} {word} election{'s' if len(full) != 1 else ''}"
         s += f" ({', '.join(full)})" if full else ""
         s += f", and some for {len(some)} more ({', '.join(some)})." if some else "."
@@ -1029,10 +1123,12 @@ def main():
     states = collect()
     count_stations(states, cache)
     pr = probe(states, cache, budget=float(os.environ.get("PROBE_SECONDS", "150")))
-    CACHE_FILE.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")
+    global CACHE
+    CACHE = cache
     for s in states:
         s["read"] = read_summary(s)
         s["probe"] = pr
+    CACHE_FILE.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")
     write("index.html", render_index(states))
     for s in states:
         write(f"{STATE_DIR}/{s['code']}.html", render_state(s))
@@ -1063,10 +1159,11 @@ def main():
     write(".nojekyll", "")
     write("status.json", json.dumps({
         "updated": datetime.now(IST).isoformat(timespec="seconds"),
-        "levels": [{"code": c, "name": n, "means": d} for c, _, n, d in LEVELS],
+        "availability": [{"code": c, "name": n, "means": d} for c, _, n, d in AVAIL],
+        "processing": [{"code": c, "name": n, "means": d} for c, n, d in PROC],
         "states": [{"code": s["code"], "name": s["name"], "acs": ACS.get(s["code"]), "pcs": PCS.get(s["code"]),
                     "ceo": CEO.get(s["code"], ("", ""))[0],
-                    "elections": [{"election": el, "year": y, "level": level(s, (el, y)), **c,
+                    "elections": [{"election": el, "year": y, "availability": avail(s, (el, y)), "processing": proc(s, (el, y)), **c,
                                    "ease": (ease_of(pr.get((s["code"], el, y))) or ("", ""))[1],
                                    "files_by_kind": dict(pr.get((s["code"], el, y)) or {})}
                                   for (el, y), c in sorted(s["cells"].items())]}

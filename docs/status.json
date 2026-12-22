@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-21T19:18:38+05:30",
- "levels": [
+ "updated": "2026-12-22T16:50:54+05:30",
+ "availability": [
   {
    "code": "none",
    "name": "Not collected yet",
-   "means": "We have not collected this election's files yet."
+   "means": "We have not collected this election's Form 20s yet."
   },
   {
    "code": "nofile",
-   "name": "No files from the site",
-   "means": "The CEO's site listed files but gave none (dead links or a site that is down)."
+   "name": "Site gave no files",
+   "means": "The CEO's site lists Form 20s for it, but the links are dead or the site is down."
   },
   {
    "code": "some",
@@ -17,24 +17,21 @@
    "means": "Form 20s for some constituencies, not all."
   },
   {
-   "code": "f20",
-   "name": "All Form 20s",
-   "means": "A Form 20 for every constituency. No polling-station list for this election yet."
+   "code": "full",
+   "name": "Every Form 20",
+   "means": "A Form 20 for every constituency (or every file the site lists)."
+  }
+ ],
+ "processing": [
+  {
+   "code": "read",
+   "name": "Read into tables",
+   "means": "The Form 20s have been read into tables; some still fail their own arithmetic."
   },
   {
-   "code": "both",
-   "name": "Form 20s and polling stations",
-   "means": "A Form 20 for every constituency, and the list of polling stations."
-  },
-  {
-   "code": "reading",
-   "name": "Being read",
-   "means": "The Form 20s are being read into tables; some still fail their own arithmetic checks."
-  },
-  {
-   "code": "ready",
-   "name": "Ready to use",
-   "means": "Read into tables that pass their checks, and published."
+   "code": "checked",
+   "name": "Read, and the numbers add up",
+   "means": "Read into tables whose rows and columns add up to the Form's own totals."
   }
  ],
  "states": [
@@ -48,7 +45,8 @@
     {
      "election": "assembly",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 292,
      "bytes": 31029874,
      "failed": 2,
@@ -60,7 +58,8 @@
     {
      "election": "assembly",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 294,
      "bytes": 20212897,
      "failed": 0,
@@ -73,7 +72,8 @@
     {
      "election": "assembly",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 175,
      "bytes": 570452451,
      "failed": 0,
@@ -86,7 +86,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 292,
@@ -96,7 +97,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 283,
@@ -106,7 +108,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 200,
      "bytes": 707316163,
      "failed": 0,
@@ -128,7 +131,8 @@
     {
      "election": "assembly",
      "year": "2024",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 60,
@@ -138,7 +142,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 1713932,
      "failed": 0,
@@ -159,7 +164,8 @@
     {
      "election": "assembly",
      "year": "2006",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 129,
      "bytes": 54969017,
      "failed": 0,
@@ -172,7 +178,8 @@
     {
      "election": "assembly",
      "year": "2011",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 126,
      "bytes": 8420856,
      "failed": 0,
@@ -184,7 +191,8 @@
     {
      "election": "assembly",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 126,
      "bytes": 12150917,
      "failed": 0,
@@ -196,7 +204,8 @@
     {
      "election": "assembly",
      "year": "2026",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 126,
      "bytes": 17496721,
      "failed": 0,
@@ -208,7 +217,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 106800,
      "failed": 0,
@@ -220,7 +230,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -230,7 +241,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 113625,
      "failed": 0,
@@ -242,7 +254,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 331438,
      "failed": 7,
@@ -254,7 +267,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 14,
      "bytes": 3598686,
      "failed": 0,
@@ -266,7 +280,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 13,
      "bytes": 8732869,
      "failed": 6,
@@ -278,7 +293,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 125,
      "bytes": 17455221,
      "failed": 6,
@@ -290,7 +306,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 140,
      "bytes": 22539078,
      "failed": 0,
@@ -312,7 +329,8 @@
     {
      "election": "assembly",
      "year": "2020",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 243,
      "bytes": 1135018333,
      "failed": 0,
@@ -325,7 +343,8 @@
     {
      "election": "assembly",
      "year": "2025",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 243,
      "bytes": 1663334397,
      "failed": 0,
@@ -338,7 +357,8 @@
     {
      "election": "assembly",
      "year": "2026",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 8838229,
      "failed": 0,
@@ -350,7 +370,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 488677,
      "failed": 0,
@@ -362,7 +383,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 10,
      "bytes": 407055,
      "failed": 0,
@@ -374,7 +396,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 7,
      "bytes": 2300551,
      "failed": 0,
@@ -386,7 +409,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 13778111,
      "failed": 0,
@@ -398,7 +422,8 @@
     {
      "election": "assembly_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 14251829,
      "failed": 0,
@@ -410,7 +435,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 5,
      "bytes": 37414934,
      "failed": 0,
@@ -423,7 +449,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 283,
      "bytes": 109269442,
      "failed": 0,
@@ -435,7 +462,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 277,
      "bytes": 1576731638,
      "failed": 6,
@@ -448,7 +476,8 @@
     {
      "election": "parliament_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 7,
      "bytes": 21725603,
      "failed": 0,
@@ -469,7 +498,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 97547912,
      "failed": 0,
@@ -481,7 +511,8 @@
     {
      "election": "assembly",
      "year": "2013",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 73167117,
      "failed": 0,
@@ -493,7 +524,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 247029184,
      "failed": 0,
@@ -505,7 +537,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 121378963,
      "failed": 0,
@@ -518,7 +551,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 5324122,
      "failed": 0,
@@ -531,7 +565,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 7576735,
      "failed": 0,
@@ -543,7 +578,8 @@
     {
      "election": "assembly_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 2178109,
      "failed": 0,
@@ -556,7 +592,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 2539440,
      "failed": 0,
@@ -568,7 +605,8 @@
     {
      "election": "assembly_bye",
      "year": "year_unknown",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 1442096,
      "failed": 0,
@@ -578,7 +616,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 164538587,
      "failed": 0,
@@ -590,7 +629,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 80519828,
      "failed": 0,
@@ -602,7 +642,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 189652720,
      "failed": 0,
@@ -614,7 +655,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 89,
      "bytes": 240689995,
      "failed": 1,
@@ -628,7 +670,8 @@
     {
      "election": "parliament_bye",
      "year": "2011",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 20063447,
      "failed": 0,
@@ -649,7 +692,8 @@
     {
      "election": "assembly",
      "year": "1967",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 52139,
      "failed": 0,
@@ -661,7 +705,8 @@
     {
      "election": "assembly",
      "year": "1972",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 39030,
      "failed": 0,
@@ -673,7 +718,8 @@
     {
      "election": "assembly",
      "year": "1977",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 35298,
      "failed": 0,
@@ -685,7 +731,8 @@
     {
      "election": "assembly",
      "year": "1980",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 41645,
      "failed": 0,
@@ -697,7 +744,8 @@
     {
      "election": "assembly",
      "year": "1984",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 48048,
      "failed": 0,
@@ -709,7 +757,8 @@
     {
      "election": "assembly",
      "year": "1989",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 52105,
      "failed": 0,
@@ -721,7 +770,8 @@
     {
      "election": "assembly",
      "year": "1994",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 57956,
      "failed": 0,
@@ -733,7 +783,8 @@
     {
      "election": "assembly",
      "year": "1999",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 46066,
      "failed": 0,
@@ -745,7 +796,8 @@
     {
      "election": "assembly",
      "year": "2002",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 45033,
      "failed": 0,
@@ -757,7 +809,8 @@
     {
      "election": "assembly",
      "year": "2007",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 100225,
      "failed": 0,
@@ -769,7 +822,8 @@
     {
      "election": "assembly",
      "year": "2012",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 40,
      "bytes": 2189359,
      "failed": 0,
@@ -781,7 +835,8 @@
     {
      "election": "assembly",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 40,
      "bytes": 4711465,
      "failed": 0,
@@ -793,7 +848,8 @@
     {
      "election": "assembly",
      "year": "2022",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 40,
      "bytes": 31581025,
      "failed": 0,
@@ -806,7 +862,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 437372,
      "failed": 0,
@@ -818,7 +875,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 3986678,
      "failed": 0,
@@ -830,7 +888,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 3830747,
      "failed": 0,
@@ -843,7 +902,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 842341,
      "failed": 0,
@@ -855,7 +915,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 12485858,
      "failed": 0,
@@ -867,7 +928,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 12437401,
      "failed": 0,
@@ -879,7 +941,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 10771096,
      "failed": 0,
@@ -900,7 +963,8 @@
     {
      "election": "assembly",
      "year": "2002",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 120661163,
      "failed": 0,
@@ -913,7 +977,8 @@
     {
      "election": "assembly",
      "year": "2007",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 125322002,
      "failed": 0,
@@ -926,7 +991,8 @@
     {
      "election": "assembly",
      "year": "2012",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 11140049,
      "failed": 0,
@@ -938,7 +1004,8 @@
     {
      "election": "assembly",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 166348327,
      "failed": 0,
@@ -951,7 +1018,8 @@
     {
      "election": "assembly",
      "year": "2022",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 34010173,
      "failed": 0,
@@ -963,7 +1031,8 @@
     {
      "election": "assembly_bye",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 6,
      "bytes": 3730977,
      "failed": 1,
@@ -975,7 +1044,8 @@
     {
      "election": "assembly_bye",
      "year": "2010",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 460782,
      "failed": 0,
@@ -988,7 +1058,8 @@
     {
      "election": "assembly_bye",
      "year": "2011",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 82597,
      "failed": 0,
@@ -1000,7 +1071,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 590515,
      "failed": 0,
@@ -1012,7 +1084,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 5,
      "bytes": 5801777,
      "failed": 0,
@@ -1024,7 +1097,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 17,
      "bytes": 5930030,
      "failed": 0,
@@ -1037,7 +1111,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 95195,
      "failed": 0,
@@ -1049,7 +1124,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 47087,
      "failed": 0,
@@ -1061,7 +1137,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 10,
      "bytes": 19330044,
      "failed": 0,
@@ -1074,7 +1151,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 8,
      "bytes": 1974618,
      "failed": 0,
@@ -1086,7 +1164,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 761364,
      "failed": 0,
@@ -1098,7 +1177,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 5,
      "bytes": 968387,
      "failed": 0,
@@ -1110,7 +1190,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 422769,
      "failed": 0,
@@ -1122,7 +1203,8 @@
     {
      "election": "assembly_bye",
      "year": "2026",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 281957,
      "failed": 0,
@@ -1134,7 +1216,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 174,
      "bytes": 315137795,
      "failed": 8,
@@ -1147,7 +1230,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 413990495,
      "failed": 0,
@@ -1161,7 +1245,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 85536105,
      "failed": 0,
@@ -1174,7 +1259,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 182,
      "bytes": 197656022,
      "failed": 0,
@@ -1187,7 +1273,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 175,
      "bytes": 170248045,
      "failed": 0,
@@ -1209,7 +1296,8 @@
     {
      "election": "assembly",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 16238759,
      "failed": 0,
@@ -1223,7 +1311,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 16562109,
      "failed": 0,
@@ -1235,7 +1324,8 @@
     {
      "election": "assembly",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 1198946617,
      "failed": 0,
@@ -1248,7 +1338,8 @@
     {
      "election": "assembly",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 15607006,
      "failed": 0,
@@ -1260,7 +1351,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 5249634,
      "failed": 0,
@@ -1272,7 +1364,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 8696353,
      "failed": 0,
@@ -1284,7 +1377,8 @@
     {
      "election": "assembly_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 3607698,
      "failed": 0,
@@ -1296,7 +1390,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 4843186,
      "failed": 0,
@@ -1308,7 +1403,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 11523760,
      "failed": 0,
@@ -1321,7 +1417,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 48407467,
      "failed": 0,
@@ -1334,7 +1431,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 237838454,
      "failed": 0,
@@ -1347,7 +1445,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 90,
      "bytes": 252606558,
      "failed": 0,
@@ -1377,7 +1476,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 78,
      "bytes": 194322056,
      "failed": 0,
@@ -1390,7 +1490,8 @@
     {
      "election": "assembly",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 82,
      "bytes": 25712171,
      "failed": 0,
@@ -1402,7 +1503,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 212916,
      "failed": 0,
@@ -1414,7 +1516,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 494783,
      "failed": 0,
@@ -1426,7 +1529,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 22383173,
      "failed": 0,
@@ -1438,7 +1542,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 1142556,
      "failed": 0,
@@ -1450,7 +1555,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 366453,
      "failed": 0,
@@ -1462,7 +1568,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 81,
      "bytes": 48279270,
      "failed": 0,
@@ -1474,7 +1581,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 14,
      "bytes": 59814592,
      "failed": 0,
@@ -1495,7 +1603,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 208,
      "bytes": 29675415,
      "failed": 0,
@@ -1508,7 +1617,8 @@
     {
      "election": "assembly",
      "year": "2013",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 223,
      "bytes": 139256492,
      "failed": 0,
@@ -1521,7 +1631,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 223,
      "bytes": 85052821,
      "failed": 0,
@@ -1534,7 +1645,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 224,
      "bytes": 348459347,
      "failed": 0,
@@ -1547,7 +1659,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 203,
      "bytes": 11228133,
      "failed": 0,
@@ -1559,7 +1672,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 222,
      "bytes": 236356581,
      "failed": 0,
@@ -1572,7 +1686,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 223,
      "bytes": 21040327,
      "failed": 0,
@@ -1584,7 +1699,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 224,
      "bytes": 50046305,
      "failed": 0,
@@ -1605,7 +1721,8 @@
     {
      "election": "assembly",
      "year": "2011",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 138,
      "bytes": 3323279,
      "failed": 2,
@@ -1617,7 +1734,8 @@
     {
      "election": "assembly",
      "year": "2016",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 140,
@@ -1627,7 +1745,8 @@
     {
      "election": "assembly",
      "year": "2021",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 140,
      "bytes": 24294239,
      "failed": 0,
@@ -1639,7 +1758,8 @@
     {
      "election": "assembly",
      "year": "2026",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 140,
      "bytes": 17927630,
      "failed": 0,
@@ -1651,7 +1771,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 65102,
      "failed": 0,
@@ -1663,7 +1784,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 26532,
      "failed": 0,
@@ -1675,7 +1797,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 29181,
      "failed": 0,
@@ -1687,7 +1810,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 28321,
      "failed": 0,
@@ -1699,7 +1823,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 180962,
      "failed": 0,
@@ -1711,7 +1836,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 140,
      "bytes": 20585148,
      "failed": 0,
@@ -1724,7 +1850,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 140,
      "bytes": 14722297,
      "failed": 0,
@@ -1737,7 +1864,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 140,
      "bytes": 4465002,
      "failed": 0,
@@ -1749,7 +1877,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 139,
      "bytes": 18464102,
      "failed": 1,
@@ -1761,7 +1890,8 @@
     {
      "election": "parliament_bye",
      "year": "year_unknown",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 7,
      "bytes": 206145,
      "failed": 0,
@@ -1780,7 +1910,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 222,
      "bytes": 1240430654,
      "failed": 8,
@@ -1793,7 +1924,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 230,
      "bytes": 1119927363,
      "failed": 0,
@@ -1807,7 +1939,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 10,
      "bytes": 15064863,
      "failed": 0,
@@ -1819,7 +1952,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 6314749,
      "failed": 0,
@@ -1832,7 +1966,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 9492351,
      "failed": 0,
@@ -1844,7 +1979,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 19464338,
      "failed": 0,
@@ -1856,7 +1992,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 189961,
      "failed": 0,
@@ -1868,7 +2005,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 28,
      "bytes": 141675460,
      "failed": 0,
@@ -1881,7 +2019,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 41468456,
      "failed": 1,
@@ -1893,7 +2032,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 3,
      "bytes": 22074908,
      "failed": 0,
@@ -1905,7 +2045,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 26,
      "bytes": 154696687,
      "failed": 3,
@@ -1919,7 +2060,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 228,
      "bytes": 228467479,
      "failed": 2,
@@ -1932,7 +2074,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 22,
      "bytes": 58665297,
      "failed": 7,
@@ -1946,7 +2089,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 29,
      "bytes": 11639964,
      "failed": 0,
@@ -1968,7 +2112,8 @@
     {
      "election": "assembly",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 155,
      "bytes": 456383793,
      "failed": 133,
@@ -1981,7 +2126,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "reading",
+     "availability": "full",
+     "processing": "read",
      "files": 284,
      "bytes": 278764851,
      "failed": 4,
@@ -1994,7 +2140,8 @@
     {
      "election": "assembly",
      "year": "2019",
-     "level": "reading",
+     "availability": "full",
+     "processing": "read",
      "files": 288,
      "bytes": 1102603857,
      "failed": 0,
@@ -2007,7 +2154,8 @@
     {
      "election": "assembly",
      "year": "2024",
-     "level": "reading",
+     "availability": "full",
+     "processing": "read",
      "files": 281,
      "bytes": 1250408092,
      "failed": 0,
@@ -2020,7 +2168,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 278,
      "bytes": 285976851,
      "failed": 10,
@@ -2033,7 +2182,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "reading",
+     "availability": "full",
+     "processing": "read",
      "files": 283,
      "bytes": 457928321,
      "failed": 5,
@@ -2046,7 +2196,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "reading",
+     "availability": "full",
+     "processing": "read",
      "files": 288,
      "bytes": 801505009,
      "failed": 0,
@@ -2059,7 +2210,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "reading",
+     "availability": "full",
+     "processing": "read",
      "files": 284,
      "bytes": 979836955,
      "failed": 4,
@@ -2081,7 +2233,8 @@
     {
      "election": "assembly",
      "year": "2002",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 2274419,
      "failed": 0,
@@ -2093,7 +2246,8 @@
     {
      "election": "assembly",
      "year": "2007",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 4418488,
      "failed": 0,
@@ -2105,7 +2259,8 @@
     {
      "election": "assembly",
      "year": "2012",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 3640080,
      "failed": 0,
@@ -2117,7 +2272,8 @@
     {
      "election": "assembly",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 15247261,
      "failed": 0,
@@ -2129,7 +2285,8 @@
     {
      "election": "assembly",
      "year": "2022",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 3085404,
      "failed": 0,
@@ -2141,7 +2298,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 1806459,
      "failed": 0,
@@ -2153,7 +2311,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 4655201,
      "failed": 0,
@@ -2166,7 +2325,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 59,
      "bytes": 1590835,
      "failed": 0,
@@ -2178,7 +2338,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 77194,
      "failed": 0,
@@ -2190,7 +2351,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 43030806,
      "failed": 0,
@@ -2203,7 +2365,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 1188004,
      "failed": 0,
@@ -2215,7 +2378,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 3382083,
      "failed": 0,
@@ -2236,7 +2400,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 664338,
      "failed": 0,
@@ -2248,7 +2413,8 @@
     {
      "election": "assembly",
      "year": "2013",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 3103140,
      "failed": 0,
@@ -2260,7 +2426,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 6266793,
      "failed": 0,
@@ -2272,7 +2439,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 5030669,
      "failed": 0,
@@ -2285,7 +2453,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 103911,
      "failed": 0,
@@ -2297,7 +2466,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 682660,
      "failed": 0,
@@ -2309,7 +2479,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1408392,
      "failed": 0,
@@ -2321,7 +2492,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 161927,
      "failed": 0,
@@ -2333,7 +2505,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 780626,
      "failed": 0,
@@ -2345,7 +2518,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 765639,
      "failed": 0,
@@ -2357,7 +2531,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 1902766,
      "failed": 0,
@@ -2369,7 +2544,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 62,
      "bytes": 3609538,
      "failed": 0,
@@ -2381,7 +2557,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 60,
      "bytes": 696070,
      "failed": 0,
@@ -2393,7 +2570,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 62,
      "bytes": 5155306,
      "failed": 0,
@@ -2406,7 +2584,8 @@
     {
      "election": "parliament_bye",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 28660,
      "failed": 0,
@@ -2427,7 +2606,8 @@
     {
      "election": "assembly",
      "year": "2003",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 2282759,
      "failed": 0,
@@ -2439,7 +2619,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 322226,
      "failed": 0,
@@ -2451,7 +2632,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 8,
      "bytes": 75245578,
      "failed": 0,
@@ -2464,7 +2646,8 @@
     {
      "election": "assembly_bye",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 8293,
      "failed": 0,
@@ -2476,7 +2659,8 @@
     {
      "election": "assembly_bye",
      "year": "2005",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 1965925,
      "failed": 0,
@@ -2488,7 +2672,8 @@
     {
      "election": "assembly_bye",
      "year": "2006",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 25006,
      "failed": 0,
@@ -2500,7 +2685,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 676263,
      "failed": 0,
@@ -2512,7 +2698,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1570172,
      "failed": 0,
@@ -2524,7 +2711,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 3545663,
      "failed": 0,
@@ -2536,7 +2724,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 333796,
      "failed": 0,
@@ -2548,7 +2737,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 678642,
      "failed": 0,
@@ -2577,7 +2767,8 @@
     {
      "election": "assembly",
      "year": "2004",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 147,
@@ -2587,7 +2778,8 @@
     {
      "election": "assembly",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 8188721,
      "failed": 0,
@@ -2599,7 +2791,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 12706491,
      "failed": 0,
@@ -2612,7 +2805,8 @@
     {
      "election": "assembly",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 84959935,
      "failed": 0,
@@ -2624,7 +2818,8 @@
     {
      "election": "assembly",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 903474595,
      "failed": 0,
@@ -2637,7 +2832,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -2647,7 +2843,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 724649,
      "failed": 0,
@@ -2659,7 +2856,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 432343,
      "failed": 0,
@@ -2671,7 +2869,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 479203,
      "failed": 0,
@@ -2683,7 +2882,8 @@
     {
      "election": "assembly_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 421879,
      "failed": 0,
@@ -2695,7 +2895,8 @@
     {
      "election": "assembly_bye",
      "year": "2023",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 314352,
      "failed": 0,
@@ -2707,7 +2908,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 263580,
      "failed": 0,
@@ -2719,7 +2921,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 141,
      "bytes": 6560740,
      "failed": 6,
@@ -2732,7 +2935,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 6980033,
      "failed": 0,
@@ -2744,7 +2948,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 10840036,
      "failed": 0,
@@ -2757,7 +2962,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 97441022,
      "failed": 0,
@@ -2769,7 +2975,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 147,
      "bytes": 466715425,
      "failed": 0,
@@ -2791,7 +2998,8 @@
     {
      "election": "assembly",
      "year": "2012",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 6297345,
      "failed": 0,
@@ -2803,7 +3011,8 @@
     {
      "election": "assembly",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 24114277,
      "failed": 0,
@@ -2816,7 +3025,8 @@
     {
      "election": "assembly",
      "year": "2022",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 315535258,
      "failed": 0,
@@ -2829,7 +3039,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 68052,
      "failed": 0,
@@ -2841,7 +3052,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 32323,
      "failed": 0,
@@ -2853,7 +3065,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 175990,
      "failed": 0,
@@ -2865,7 +3078,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 71690,
      "failed": 0,
@@ -2877,7 +3091,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 69589,
      "failed": 0,
@@ -2889,7 +3104,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 5698725,
      "failed": 0,
@@ -2901,7 +3117,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 1211547,
      "failed": 0,
@@ -2914,7 +3131,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 2088303,
      "failed": 0,
@@ -2926,7 +3144,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 345108,
      "failed": 0,
@@ -2938,7 +3157,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 118,
      "bytes": 3986820,
      "failed": 0,
@@ -2950,7 +3170,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 118,
      "bytes": 16372364,
      "failed": 0,
@@ -2962,7 +3183,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 116,
      "bytes": 297267319,
      "failed": 0,
@@ -2975,7 +3197,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 117,
      "bytes": 117357061,
      "failed": 1,
@@ -2987,7 +3210,8 @@
     {
      "election": "parliament_bye",
      "year": "2017",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 10,
      "bytes": 4191616,
      "failed": 0,
@@ -3000,7 +3224,8 @@
     {
      "election": "parliament_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 9,
      "bytes": 20214291,
      "failed": 0,
@@ -3013,7 +3238,8 @@
     {
      "election": "parliament_bye",
      "year": "2023",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 9,
      "bytes": 3971732,
      "failed": 0,
@@ -3034,7 +3260,8 @@
     {
      "election": "assembly",
      "year": "2003",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 198,
      "bytes": 22144820,
      "failed": 0,
@@ -3047,7 +3274,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 199,
      "bytes": 8263702,
      "failed": 0,
@@ -3060,7 +3288,8 @@
     {
      "election": "assembly",
      "year": "2013",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 200,
      "bytes": 436119395,
      "failed": 0,
@@ -3074,7 +3303,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 200,
      "bytes": 1217802717,
      "failed": 0,
@@ -3088,7 +3318,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 200,
      "bytes": 2323826564,
      "failed": 0,
@@ -3101,7 +3332,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 12729094,
      "failed": 0,
@@ -3114,7 +3346,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 5229362,
      "failed": 0,
@@ -3126,7 +3359,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 16,
      "bytes": 32777110,
      "failed": 0,
@@ -3139,7 +3373,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 192,
      "bytes": 7394907,
      "failed": 0,
@@ -3152,7 +3387,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 200,
      "bytes": 54590460,
      "failed": 7,
@@ -3165,7 +3401,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 200,
      "bytes": 831922142,
      "failed": 0,
@@ -3179,7 +3416,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 200,
      "bytes": 880150956,
      "failed": 0,
@@ -3201,7 +3439,8 @@
     {
      "election": "assembly",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 545352,
      "failed": 0,
@@ -3213,7 +3452,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 426535,
      "failed": 0,
@@ -3225,7 +3465,8 @@
     {
      "election": "assembly",
      "year": "2019",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 14552493,
      "failed": 0,
@@ -3237,7 +3478,8 @@
     {
      "election": "assembly",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 6,
      "bytes": 29687232,
      "failed": 0,
@@ -3250,7 +3492,8 @@
     {
      "election": "assembly_bye",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 332855,
      "failed": 0,
@@ -3262,7 +3505,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 4127184,
      "failed": 0,
@@ -3274,7 +3518,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 650137,
      "failed": 0,
@@ -3286,7 +3531,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 3,
      "bytes": 1304947,
      "failed": 0,
@@ -3298,7 +3544,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 506193,
      "failed": 0,
@@ -3310,7 +3557,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 4,
      "bytes": 456257,
      "failed": 0,
@@ -3322,7 +3570,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 919436,
      "failed": 0,
@@ -3334,7 +3583,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 4228614,
      "failed": 0,
@@ -3355,7 +3605,8 @@
     {
      "election": "assembly",
      "year": "2006",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 232,
      "bytes": 10557582,
      "failed": 0,
@@ -3368,7 +3619,8 @@
     {
      "election": "assembly",
      "year": "2011",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 234,
      "bytes": 31125013,
      "failed": 0,
@@ -3380,7 +3632,8 @@
     {
      "election": "assembly",
      "year": "2016",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 233,
      "bytes": 41025785,
      "failed": 0,
@@ -3392,7 +3645,8 @@
     {
      "election": "assembly",
      "year": "2021",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 234,
      "bytes": 235090152,
      "failed": 0,
@@ -3405,7 +3659,8 @@
     {
      "election": "assembly",
      "year": "2026",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 236,
      "bytes": 246810555,
      "failed": 0,
@@ -3418,7 +3673,8 @@
     {
      "election": "assembly_bye",
      "year": "2011",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 64112,
      "failed": 0,
@@ -3430,7 +3686,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 167124,
      "failed": 0,
@@ -3442,7 +3699,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 699840,
      "failed": 0,
@@ -3454,7 +3712,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 10696086,
      "failed": 0,
@@ -3466,7 +3725,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 2871043,
      "failed": 0,
@@ -3478,7 +3738,8 @@
     {
      "election": "assembly_bye",
      "year": "2017",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1419222,
      "failed": 0,
@@ -3490,7 +3751,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 24,
      "bytes": 13477583,
      "failed": 0,
@@ -3503,7 +3765,8 @@
     {
      "election": "assembly_bye",
      "year": "2023",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 11173786,
      "failed": 0,
@@ -3515,7 +3778,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 11684091,
      "failed": 0,
@@ -3528,7 +3792,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1745718,
      "failed": 0,
@@ -3540,7 +3805,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 140,
      "bytes": 118788457,
      "failed": 94,
@@ -3553,7 +3819,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 234,
      "bytes": 18620913,
      "failed": 0,
@@ -3566,7 +3833,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 266,
      "bytes": 41325366,
      "failed": 0,
@@ -3579,7 +3847,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 273,
      "bytes": 161733652,
      "failed": 0,
@@ -3592,7 +3861,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 273,
      "bytes": 618879573,
      "failed": 0,
@@ -3614,7 +3884,8 @@
     {
      "election": "assembly",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 293,
      "bytes": 33603877,
      "failed": 1,
@@ -3627,7 +3898,8 @@
     {
      "election": "assembly",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 294,
      "bytes": 20212897,
      "failed": 0,
@@ -3640,7 +3912,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 172395951,
      "failed": 0,
@@ -3652,7 +3925,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 1075023047,
      "failed": 0,
@@ -3664,7 +3938,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 99040203,
      "failed": 0,
@@ -3676,7 +3951,8 @@
     {
      "election": "assembly_bye",
      "year": "2004",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 73752,
      "failed": 0,
@@ -3688,7 +3964,8 @@
     {
      "election": "assembly_bye",
      "year": "2005",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 833190,
      "failed": 0,
@@ -3701,7 +3978,8 @@
     {
      "election": "assembly_bye",
      "year": "2006",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 20044,
      "failed": 0,
@@ -3713,7 +3991,8 @@
     {
      "election": "assembly_bye",
      "year": "2008",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 15,
      "bytes": 18237604,
      "failed": 1,
@@ -3726,7 +4005,8 @@
     {
      "election": "assembly_bye",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 46677,
      "failed": 0,
@@ -3738,7 +4018,8 @@
     {
      "election": "assembly_bye",
      "year": "2010",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 12,
      "bytes": 2187283,
      "failed": 0,
@@ -3750,7 +4031,8 @@
     {
      "election": "assembly_bye",
      "year": "2011",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 882654,
      "failed": 0,
@@ -3763,7 +4045,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 25,
      "bytes": 29607113,
      "failed": 0,
@@ -3776,7 +4059,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1185166,
      "failed": 0,
@@ -3788,7 +4072,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 2867629,
      "failed": 0,
@@ -3800,7 +4085,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 8822976,
      "failed": 0,
@@ -3812,7 +4098,8 @@
     {
      "election": "assembly_bye",
      "year": "2020",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 5953551,
      "failed": 0,
@@ -3824,7 +4111,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 10231223,
      "failed": 0,
@@ -3836,7 +4124,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1296377,
      "failed": 0,
@@ -3848,7 +4137,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 4482423,
      "failed": 0,
@@ -3860,7 +4150,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 291,
      "bytes": 12943170,
      "failed": 3,
@@ -3873,7 +4164,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 255,
      "bytes": 14667800,
      "failed": 39,
@@ -3885,7 +4177,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 119,
      "bytes": 235604917,
      "failed": 0,
@@ -3898,7 +4191,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 17,
      "bytes": 1521743675,
      "failed": 0,
@@ -3910,7 +4204,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 17,
      "bytes": 939139551,
      "failed": 0,
@@ -3923,7 +4218,8 @@
     {
      "election": "parliament_bye",
      "year": "2006",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 14,
      "bytes": 953579,
      "failed": 0,
@@ -3935,7 +4231,8 @@
     {
      "election": "parliament_bye",
      "year": "2008",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 28,
      "bytes": 837047,
      "failed": 0,
@@ -3947,7 +4244,8 @@
     {
      "election": "parliament_bye",
      "year": "2011",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 7,
      "bytes": 437533,
      "failed": 0,
@@ -3959,7 +4257,8 @@
     {
      "election": "parliament_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 7,
      "bytes": 16187707,
      "failed": 0,
@@ -3971,7 +4270,8 @@
     {
      "election": "parliament_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 7172514,
      "failed": 0,
@@ -3983,7 +4283,8 @@
     {
      "election": "parliament_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 10787723,
      "failed": 0,
@@ -4004,7 +4305,8 @@
     {
      "election": "assembly",
      "year": "2003",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 5984991,
      "failed": 0,
@@ -4016,7 +4318,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 5588649,
      "failed": 0,
@@ -4028,7 +4331,8 @@
     {
      "election": "assembly",
      "year": "2013",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 6326025,
      "failed": 0,
@@ -4040,7 +4344,8 @@
     {
      "election": "assembly",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 25763698,
      "failed": 0,
@@ -4052,7 +4357,8 @@
     {
      "election": "assembly",
      "year": "2023",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 32168088,
      "failed": 0,
@@ -4064,7 +4370,8 @@
     {
      "election": "assembly_bye",
      "year": "2009",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 65331,
      "failed": 0,
@@ -4076,7 +4383,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1098173,
      "failed": 0,
@@ -4088,7 +4396,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 2053501,
      "failed": 0,
@@ -4100,7 +4409,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1326984,
      "failed": 0,
@@ -4112,7 +4422,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 2,
      "bytes": 1971100,
      "failed": 0,
@@ -4124,7 +4435,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1061842,
      "failed": 0,
@@ -4136,7 +4448,8 @@
     {
      "election": "assembly_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 24367376,
      "failed": 0,
@@ -4148,7 +4461,8 @@
     {
      "election": "assembly_bye",
      "year": "2023",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 4091823,
      "failed": 0,
@@ -4160,7 +4474,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1639032,
      "failed": 0,
@@ -4172,7 +4487,8 @@
     {
      "election": "assembly_bye",
      "year": "2026",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 156415,
      "failed": 0,
@@ -4184,7 +4500,8 @@
     {
      "election": "parliament",
      "year": "1999",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 181547,
      "failed": 0,
@@ -4196,7 +4513,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 308213,
      "failed": 0,
@@ -4208,7 +4526,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 209017,
      "failed": 0,
@@ -4220,7 +4539,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 7672547,
      "failed": 0,
@@ -4232,7 +4552,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 2125935,
      "failed": 0,
@@ -4244,7 +4565,8 @@
     {
      "election": "parliament_bye",
      "year": "2002",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 128693,
      "failed": 0,
@@ -4265,7 +4587,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 375,
      "bytes": 911518595,
      "failed": 0,
@@ -4288,7 +4611,8 @@
     {
      "election": "assembly",
      "year": "2002",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 6634957,
      "failed": 0,
@@ -4301,7 +4625,8 @@
     {
      "election": "assembly",
      "year": "2007",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 69,
      "bytes": 6103962,
      "failed": 0,
@@ -4315,7 +4640,8 @@
     {
      "election": "assembly",
      "year": "2012",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 4860478,
      "failed": 0,
@@ -4328,7 +4654,8 @@
     {
      "election": "assembly",
      "year": "2017",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 23262277,
      "failed": 0,
@@ -4340,7 +4667,8 @@
     {
      "election": "assembly",
      "year": "2022",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 331291072,
      "failed": 0,
@@ -4352,7 +4680,8 @@
     {
      "election": "assembly_bye",
      "year": "2002",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1211074,
      "failed": 0,
@@ -4364,7 +4693,8 @@
     {
      "election": "assembly_bye",
      "year": "2005",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 32052,
      "failed": 0,
@@ -4376,7 +4706,8 @@
     {
      "election": "assembly_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 4202494,
      "failed": 0,
@@ -4388,7 +4719,8 @@
     {
      "election": "assembly_bye",
      "year": "2013",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 79161,
      "failed": 0,
@@ -4400,7 +4732,8 @@
     {
      "election": "assembly_bye",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 10821589,
      "failed": 0,
@@ -4412,7 +4745,8 @@
     {
      "election": "assembly_bye",
      "year": "2015",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 346950,
      "failed": 0,
@@ -4424,7 +4758,8 @@
     {
      "election": "assembly_bye",
      "year": "2018",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 10222180,
      "failed": 0,
@@ -4436,7 +4771,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 1181938,
      "failed": 0,
@@ -4448,7 +4784,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 105351,
      "failed": 0,
@@ -4460,7 +4797,8 @@
     {
      "election": "assembly_bye",
      "year": "2022",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 1,
      "bytes": 4630101,
      "failed": 0,
@@ -4472,7 +4810,8 @@
     {
      "election": "assembly_bye",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 4,
      "bytes": 11789930,
      "failed": 0,
@@ -4484,7 +4823,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 77,
      "bytes": 4133311,
      "failed": 0,
@@ -4497,7 +4837,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 3274199,
      "failed": 0,
@@ -4510,7 +4851,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 75,
      "bytes": 6465467,
      "failed": 0,
@@ -4522,7 +4864,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 75,
      "bytes": 326456627,
      "failed": 0,
@@ -4535,7 +4878,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 75,
      "bytes": 239030243,
      "failed": 0,
@@ -4547,7 +4891,8 @@
     {
      "election": "parliament_bye",
      "year": "2002",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 13,
      "bytes": 24998374,
      "failed": 0,
@@ -4559,7 +4904,8 @@
     {
      "election": "parliament_bye",
      "year": "2008",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 19,
      "bytes": 716054,
      "failed": 0,
@@ -4571,7 +4917,8 @@
     {
      "election": "parliament_bye",
      "year": "2012",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 14,
      "bytes": 993687,
      "failed": 0,
@@ -4592,7 +4939,8 @@
     {
      "election": "assembly",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 294,
      "bytes": 605433315,
      "failed": 0,
@@ -4605,7 +4953,8 @@
     {
      "election": "assembly",
      "year": "2021",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 292,
      "bytes": 1844936283,
      "failed": 2,
@@ -4618,7 +4967,8 @@
     {
      "election": "assembly",
      "year": "2026",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 293,
      "bytes": 587178939,
      "failed": 0,
@@ -4631,7 +4981,8 @@
     {
      "election": "assembly_bye",
      "year": "2021",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 3,
      "bytes": 26938209,
      "failed": 0,
@@ -4643,7 +4994,8 @@
     {
      "election": "assembly_bye",
      "year": "2025",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 7450617,
      "failed": 0,
@@ -4655,7 +5007,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 42,
      "bytes": 1579686205,
      "failed": 1,
@@ -4668,7 +5021,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 43,
      "bytes": 1744042589,
      "failed": 0,
@@ -4690,7 +5044,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -4700,7 +5055,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -4719,7 +5075,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -4729,7 +5086,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -4739,7 +5097,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -4749,7 +5108,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 20473214,
      "failed": 0,
@@ -4761,7 +5121,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 17220178,
      "failed": 0,
@@ -4782,7 +5143,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 76915,
      "failed": 0,
@@ -4794,7 +5156,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 3798774,
      "failed": 0,
@@ -4806,7 +5169,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 3615445,
      "failed": 0,
@@ -4818,7 +5182,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 5756958,
      "failed": 0,
@@ -4830,7 +5195,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 11644217,
      "failed": 0,
@@ -4851,7 +5217,8 @@
     {
      "election": "assembly",
      "year": "2020",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 70,
      "bytes": 10033692,
      "failed": 0,
@@ -4863,7 +5230,8 @@
     {
      "election": "assembly",
      "year": "2025",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 71,
      "bytes": 317049183,
      "failed": 0,
@@ -4876,7 +5244,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 6,
      "bytes": 180470553,
      "failed": 1,
@@ -4897,7 +5266,8 @@
     {
      "election": "assembly",
      "year": "2002",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 8,
      "bytes": 1383424,
      "failed": 0,
@@ -4909,7 +5279,8 @@
     {
      "election": "assembly",
      "year": "2008",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 15,
      "bytes": 2434048,
      "failed": 0,
@@ -4921,7 +5292,8 @@
     {
      "election": "assembly",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 22,
      "bytes": 6169600,
      "failed": 0,
@@ -4933,7 +5305,8 @@
     {
      "election": "assembly_bye",
      "year": "2005",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 50688,
      "failed": 0,
@@ -4945,7 +5318,8 @@
     {
      "election": "assembly_bye",
      "year": "2007",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 88064,
      "failed": 0,
@@ -4957,7 +5331,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 179712,
      "failed": 0,
@@ -4969,7 +5344,8 @@
     {
      "election": "parliament",
      "year": "1998",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 49664,
      "failed": 0,
@@ -4981,7 +5357,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 7,
      "bytes": 1064960,
      "failed": 0,
@@ -4993,7 +5370,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 13,
      "bytes": 4688896,
      "failed": 0,
@@ -5005,7 +5383,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "some",
+     "availability": "some",
+     "processing": "",
      "files": 17,
      "bytes": 19399680,
      "failed": 0,
@@ -5017,7 +5396,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 6,
      "bytes": 5742210,
      "failed": 0,
@@ -5029,7 +5409,8 @@
     {
      "election": "parliament_bye",
      "year": "2017",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 418479,
      "failed": 0,
@@ -5041,6 +5422,14 @@
    ]
   },
   {
+   "code": "la",
+   "name": "Ladakh",
+   "acs": 0,
+   "pcs": 1,
+   "ceo": "https://ceo.ladakh.gov.in",
+   "elections": []
+  },
+  {
    "code": "ld",
    "name": "Lakshadweep",
    "acs": 0,
@@ -5050,7 +5439,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "nofile",
+     "availability": "nofile",
+     "processing": "",
      "files": 0,
      "bytes": 0,
      "failed": 1,
@@ -5060,7 +5450,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "both",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 2382547,
      "failed": 0,
@@ -5082,7 +5473,8 @@
     {
      "election": "assembly",
      "year": "2006",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 226423,
      "failed": 0,
@@ -5094,7 +5486,8 @@
     {
      "election": "assembly",
      "year": "2011",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 498580,
      "failed": 0,
@@ -5106,7 +5499,8 @@
     {
      "election": "assembly",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 3989315,
      "failed": 0,
@@ -5118,7 +5512,8 @@
     {
      "election": "assembly",
      "year": "2021",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 23658786,
      "failed": 0,
@@ -5130,7 +5525,8 @@
     {
      "election": "assembly",
      "year": "2026",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 12692677,
      "failed": 0,
@@ -5142,7 +5538,8 @@
     {
      "election": "assembly_bye",
      "year": "2011",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 560369,
      "failed": 0,
@@ -5154,7 +5551,8 @@
     {
      "election": "assembly_bye",
      "year": "2016",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 1222051,
      "failed": 0,
@@ -5166,7 +5564,8 @@
     {
      "election": "assembly_bye",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 2,
      "bytes": 554739,
      "failed": 0,
@@ -5178,7 +5577,8 @@
     {
      "election": "parliament",
      "year": "2004",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 245125,
      "failed": 0,
@@ -5190,7 +5590,8 @@
     {
      "election": "parliament",
      "year": "2009",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 279910,
      "failed": 0,
@@ -5202,7 +5603,8 @@
     {
      "election": "parliament",
      "year": "2014",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 4786048,
      "failed": 0,
@@ -5214,7 +5616,8 @@
     {
      "election": "parliament",
      "year": "2019",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 4721137,
      "failed": 0,
@@ -5226,7 +5629,8 @@
     {
      "election": "parliament",
      "year": "2024",
-     "level": "f20",
+     "availability": "full",
+     "processing": "",
      "files": 1,
      "bytes": 25669581,
      "failed": 0,

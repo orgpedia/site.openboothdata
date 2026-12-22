@@ -39,7 +39,7 @@ check:
 	@test -f docs/index.html && test -f docs/CNAME && test -f docs/.nojekyll && test -f docs/sitemap.xml \
 	  || { echo "docs/ is missing files: run make"; exit 1; }
 	@grep -q '$(SITE_URL)' docs/sitemap.xml || { echo "sitemap.xml is not for $(SITE_URL)"; exit 1; }
-	@test -f src/assets/share.png || echo "note: no src/assets/share.png yet; link previews have no picture"
+	@test -f src/assets/share.jpg || echo "note: no src/assets/share.jpg yet; link previews have no picture"
 	@echo "docs/: $$(ls docs/states | wc -l | tr -d ' ') state pages, for $$(cat docs/CNAME)"
 
 help:

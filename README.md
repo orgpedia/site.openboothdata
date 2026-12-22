@@ -3,7 +3,7 @@
 The site at **openboothdata.orgpedia.in**: for every state and election in India, how far the booth-wise results
 (Form 20) and the polling-station lists have got, from collected to read into checked tables.
 
-It is built from the state repositories in `~/orgpedia/ec-form20/<code>-form20` (their `import/infos/`, their files,
+It is built from the state repositories in `<code>-form20` (their `import/infos/`, their files,
 and their flow's status records) and served by GitHub Pages from `docs/` on `main`.
 
     make            # build docs/
@@ -13,7 +13,7 @@ and their flow's status records) and served by GitHub Pages from `docs/` on `mai
 | Path | What |
 |---|---|
 | `src/build.py` | the builder: reads the repositories, writes the pages |
-| `src/assets/` | logo, icons, and `share.png` (1200 × 630) for link previews |
+| `src/assets/` | logo, icons, and `share.jpg` (1200 × 630) for link previews |
 | `src/cache.json` | what was learnt from the files themselves: text or scanned, stations in each list (by record key) |
 | `docs/` | the built site (do not edit by hand) |
 

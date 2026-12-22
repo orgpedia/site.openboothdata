@@ -13,7 +13,10 @@ shows how far each has got, with a page per state giving constituencies covered,
 <meta name="twitter:title" content="Uttar Pradesh: booth-wise election results (Form 20) and polling-station lists"><meta name="twitter:description" content="Booth-wise election results (Form 20) and polling-station lists for Uttar Pradesh&#x27;s Lok Sabha and assembly elections: what has been collected, and what is ready to use.">
 <link rel="canonical" href="https://openboothdata.orgpedia.in/states/up.html">
 <meta property="og:url" content="https://openboothdata.orgpedia.in/states/up.html">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://openboothdata.orgpedia.in/assets/share.jpg"><meta name="twitter:image" content="https://openboothdata.orgpedia.in/assets/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Open Booth Data: votes by polling station">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "Uttar Pradesh: Form 20 and polling stations", "description": "Booth-wise election results (Form 20) and polling-station lists for Uttar Pradesh's Lok Sabha and assembly elections: what has been collected, and what is ready to use.", "about": {"@type": "Place", "name": "Uttar Pradesh"}, "isPartOf": {"@type": "WebSite", "name": "Open Booth Data"}, "publisher": {"@type": "Organization", "name": "Orgpedia Foundation", "url": "https://www.orgpedia.in/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Open Booth Data", "item": "https://openboothdata.orgpedia.in/"}, {"@type": "ListItem", "position": 2, "name": "Uttar Pradesh", "item": "https://openboothdata.orgpedia.in/states/up.html"}]}]</script>
 <style>
 :root{color-scheme:light;--t:#333;--h:#111827;--s:#4b5563;--f:#6b7280;--b:#e5e7eb;--a:#2563eb;--blue:#3b82f6;--bg:#f3f4f6;--th:#f9fafb}
@@ -40,6 +43,8 @@ h2{font-size:20px;margin:40px 0 8px}h3{font-size:16px;margin:24px 0 6px}
 .stat{background:#fff;border:1px solid var(--b);border-radius:8px;padding:12px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.stat b{display:block;font-size:24px}
 .stat span{font-size:13px;color:var(--s)}
 .goal{font-size:15px;margin:22px 0 8px}
+.wip{background:#fef3c7;border-bottom:1px solid #fde68a;color:#78350f;text-align:center;padding:9px 16px;font-size:15px}
+.wip b{font-weight:800;letter-spacing:.02em}
 .purpose{background:#fff;border:1px solid var(--b);border-left:4px solid var(--blue);border-radius:0;padding:14px 18px;margin:16px 0 18px;max-width:860px}
 .purpose p{margin:0;font-size:15.5px;color:var(--t)}.purpose a{font-weight:600}
 main ol{padding-left:22px}main li{margin:6px 0}main p{max-width:760px}
@@ -53,10 +58,11 @@ border-radius:5px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-w
 .m.none{border-style:dashed;color:#94a3b8}
 .m.nofile{border-color:#fecaca;color:#b91c1c}
 .m.some{background:#fef3c7;border-color:#fde68a;color:#92400e}
-.m.f20{background:#dcfce7;border-color:#bbf7d0;color:#166534}
-.m.both{background:#86efac;border-color:#4ade80;color:#14532d}
-.m.reading{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
-.m.ready{background:#15803d;border-color:#15803d;color:#fff}
+.m.full{background:#bbf7d0;border-color:#4ade80;color:#14532d}
+.pr{position:absolute;bottom:-5px;right:-5px;width:12px;height:12px;border-radius:2px;border:1.5px solid #fff;font-size:8px;line-height:9px;color:#fff;text-align:center}
+.pr.read{background:#2563eb}.pr.checked{background:#15803d}
+.ps{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px}
+.ps.table{background:#bbf7d0;color:#14532d}.ps.pdf{background:#fef3c7;color:#92400e}
 .wrapx{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
@@ -70,8 +76,8 @@ tfoot th,tfoot td{background:var(--th);font-size:13px}
 .dash{color:#cbd5e1}
 .bar{margin:10px 0}.bl{display:flex;justify-content:space-between;gap:12px;font-size:13px;margin-bottom:4px}
 .bt{display:flex;height:14px;border-radius:4px;overflow:hidden;background:#e5e7eb}
-.seg.none{background:#f1f5f9}.seg.nofile{background:#fecaca}.seg.some{background:#fde68a}.seg.f20{background:#bbf7d0}
-.seg.both{background:#4ade80}.seg.reading{background:#93c5fd}.seg.ready{background:#15803d}
+.seg.none{background:#f1f5f9}.seg.nofile{background:#fecaca}.seg.some{background:#fde68a}.seg.full{background:#4ade80}
+
 .ease{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .ease.easy{background:#f0fdf4;color:#15803d}.ease.medium{background:#fffbeb;color:#92400e}.ease.hard{background:#fef2f2;color:#b91c1c}
 .note{border-left:3px solid #fde68a;background:#fffbeb;padding:8px 12px;margin:14px 0;font-size:14px;border-radius:0}
@@ -86,6 +92,7 @@ footer{margin-top:48px;border-top:1px solid var(--b);padding-top:14px;font-size:
 alt="Orgpedia" width="201" height="45"><span>Open Booth Data · votes by polling station</span></span></a>
 <nav><a href="../index.html#grid">States</a><a href="../index.html#marks">The marks</a><a href="../about.html">About</a>
 <a href="https://www.orgpedia.in/">Orgpedia</a></nav></div></header>
+<div class="wip" role="note"><b>WORK IN PROGRESS.</b> We are still collecting and reading the files, so these numbers change as we go and nothing here is final yet.</div>
 <main><p class="crumb"><a href="../index.html#grid">← All states</a></p>
 <h1>Uttar Pradesh</h1>
 <p class="meta"><a href="https://ceouttarpradesh.nic.in" target="_blank" rel="noopener">ceouttarpradesh.nic.in</a> · 403 assembly constituencies · 80 Lok Sabha
@@ -96,11 +103,11 @@ constituencies</p>
 <h2>Polling-station lists</h2>
 <p class="faint" style="font-size:14px">District websites; Hindi in a legacy font or scanned. Newest first.</p>
 <div class="wrapx"><table><thead><tr><th>List</th><th class="num">Stations</th><th>Files</th><th>Form</th></tr></thead><tbody><tr><td>Roll revision, 2026<div class="sub">Final List of Polling Stations 2026</div></td><td class="num"><span class="faint">not counted</span></td><td>1,330 PDF</td><td><span class="ease hard">PDF only</span></td></tr></tbody></table></div>
-<h2>What the marks mean</h2><ul class="legend"><li><span class="m none" title="" aria-label="Not collected yet"><span class="g" aria-hidden="true"></span></span><span><b>Not collected yet</b><span class="faint"> · We have not collected this election&#x27;s files yet.</span></span></li><li><span class="m nofile" title="" aria-label="No files from the site"><span class="g" aria-hidden="true">×</span></span><span><b>No files from the site</b><span class="faint"> · The CEO&#x27;s site listed files but gave none (dead links or a site that is down).</span></span></li><li><span class="m some" title="" aria-label="Some Form 20s"><span class="g" aria-hidden="true">½</span></span><span><b>Some Form 20s</b><span class="faint"> · Form 20s for some constituencies, not all.</span></span></li><li><span class="m f20" title="" aria-label="All Form 20s"><span class="g" aria-hidden="true">✓</span></span><span><b>All Form 20s</b><span class="faint"> · A Form 20 for every constituency. No polling-station list for this election yet.</span></span></li><li><span class="m both" title="" aria-label="Form 20s and polling stations"><span class="g" aria-hidden="true">✓✓</span></span><span><b>Form 20s and polling stations</b><span class="faint"> · A Form 20 for every constituency, and the list of polling stations.</span></span></li><li><span class="m reading" title="" aria-label="Being read"><span class="g" aria-hidden="true">↻</span></span><span><b>Being read</b><span class="faint"> · The Form 20s are being read into tables; some still fail their own arithmetic checks.</span></span></li><li><span class="m ready" title="" aria-label="Ready to use"><span class="g" aria-hidden="true">✓</span></span><span><b>Ready to use</b><span class="faint"> · Read into tables that pass their checks, and published.</span></span></li><li><span class="m f20"><span class="g">✓</span><span class="ocr most"></span></span><span><b>Mostly scanned</b><span class="faint"> · most of the files are images (or Hindi in an old font) and have to be read by OCR</span></span></li><li><span class="m f20"><span class="g">✓</span><span class="ocr some"></span></span><span><b>Some scanned</b><span class="faint"> · some files are images; no dot: every file has text, or is a spreadsheet</span></span></li></ul>
+<h2>What the marks mean</h2><h3>Is it there? The colour of the box</h3><ul class="legend"><li><span class="m none" title="" aria-label="Not collected yet"><span class="g" aria-hidden="true"></span></span><span><b>Not collected yet</b><span class="faint"> · We have not collected this election&#x27;s Form 20s yet.</span></span></li><li><span class="m nofile" title="" aria-label="Site gave no files"><span class="g" aria-hidden="true">×</span></span><span><b>Site gave no files</b><span class="faint"> · The CEO&#x27;s site lists Form 20s for it, but the links are dead or the site is down.</span></span></li><li><span class="m some" title="" aria-label="Some Form 20s"><span class="g" aria-hidden="true">½</span></span><span><b>Some Form 20s</b><span class="faint"> · Form 20s for some constituencies, not all.</span></span></li><li><span class="m full" title="" aria-label="Every Form 20"><span class="g" aria-hidden="true">✓</span></span><span><b>Every Form 20</b><span class="faint"> · A Form 20 for every constituency (or every file the site lists).</span></span></li></ul><h3>What is in it, and what has been done: the marks on the box</h3><ul class="legend"><li><span class="m full" title="" aria-label="Every Form 20"><span class="g" aria-hidden="true">✓</span><span class="ocr most" aria-hidden="true"></span></span><span><b>Mostly scanned</b><span class="faint"> · a dot: most files are images, or Hindi in an old font, and have to be read by OCR; a hollow dot: some are; no dot: every file has text, or is a spreadsheet</span></span></li><li><span class="m full" title="" aria-label="Every Form 20"><span class="g" aria-hidden="true">✓</span><span class="pr read" aria-hidden="true"></span></span><span><b>Read into tables</b><span class="faint"> · The Form 20s have been read into tables; some still fail their own arithmetic.</span></span></li><li><span class="m full" title="" aria-label="Every Form 20"><span class="g" aria-hidden="true">✓</span><span class="pr checked" aria-hidden="true">✓</span></span><span><b>Read, and the numbers add up</b><span class="faint"> · Read into tables whose rows and columns add up to the Form&#x27;s own totals.</span></span></li></ul><h3>The polling-station list: the last column</h3><ul class="legend"><li><span class="ps table">table</span><span><b>Polling-station list, as a table</b><span class="faint"> · stations we can count</span></span></li><li><span class="ps pdf">PDF</span><span><b>Polling-station list, as PDFs</b><span class="faint"> · still to be read</span></span></li><li><span class="dash">—</span><span><b>No list</b><span class="faint"> · none published, or none found yet</span></span></li></ul>
 <p class="faint" style="font-size:14px">"How hard to read" comes from looking at every file of each election (the
 first page of each PDF): a spreadsheet or web table is easy, a PDF with a text layer takes some work, and a scanned
 PDF or Hindi in an old font has to be read by OCR. The label is what most of the files are; the line under it counts
 them.</p>
 <footer>A project of <a href="https://www.orgpedia.in/">Orgpedia Foundation</a> · from each state's Chief Electoral Officer (CEO) site · <a href="../about.html">About this
-project</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · updated 21 Dec 2026, 19:18 IST · constituency counts: Wikipedia, December 2026 (assembly
+project</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · updated 22 Dec 2026, 16:50 IST · constituency counts: Wikipedia, December 2026 (assembly
 seats without nominated members; Lok Sabha constituencies)</footer></main><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b85edc4572c043af92b015af368219ba"}'></script><script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zwhn7znpzy");</script></body></html>
