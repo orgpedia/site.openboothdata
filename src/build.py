@@ -466,6 +466,44 @@ def _station_rows(status_path):
     return rc[doc.name][1], rc[doc.name][2]
 
 
+def read_acs(st):
+    """{(election, year): {ac number: figures}} from the flow's review/f20_acs.tsv (python -m ecform20.acs), with each
+    constituency's name from the import's records, and its stations in the CEO's list where there is one."""
+    tsv = st["repo"] / "flow" / "form20" / "build_doc_" / "review" / "f20_acs.tsv"
+    out = {}
+    try:
+        lines = tsv.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return out
+    head = lines[0].split("\t") if lines else []
+    names, listed = {}, {}
+    for p in (st["repo"] / "import" / "infos" / st["code"] / "form20").glob("*/urlinfos.jsonl"):
+        for r in _jsonl(p):
+            if r.get("ac_name"):
+                names[(p.parent.name, r["record_key"].split(".")[2])] = r["ac_name"]
+    for v in ((st.get("ps") or {}).get("lists") or {}).values():
+        for r in v["rows"]:
+            if r.get("stations"):
+                listed[(v["part"], r["record_key"].split(".")[2])] = r["stations"]
+    for line in lines[1:]:
+        f = dict(zip(head, line.split("\t")))
+        u, n = _unit(f["file"])
+        if u != "ac":
+            continue
+        unit = f["file"].split(".")[2]
+        key = _part_key(f["election"], HOUSE_OF)
+        num_ = lambda x: int(x) if x.isdigit() else 0
+        base = re.sub(r"-\d+$", "", unit)  # a constituency's second file (ac12-2) adds to its first
+        a = out.setdefault(key, {}).setdefault(n, {
+            "name": names.get((f["election"], base), ""), "stations": 0, "stations_ok": 0, "candidates": 0,
+            "valid_votes": 0, "listed": listed.get((f["election"], base), 0)})
+        a["stations"] += num_(f["stations"])
+        a["stations_ok"] += num_(f["stations_ok"])
+        a["valid_votes"] += num_(f["valid_votes"])
+        a["candidates"] = a["candidates"] or num_(f.get("candidates", ""))
+    return out
+
+
 def read_summary(st):
     """{(election, year): {"n", "read", "clean", "rows", "rows_ok"}} from the flow's status records: Forms read, those
     with no failed check, and their polling-station rows (and those that add up)."""
@@ -485,6 +523,10 @@ def read_summary(st):
             n, ok = _station_rows(f)
             r["rows"] += n
             r["rows_ok"] += ok
+    for key, acs in st.get("acs", {}).items():  # the constituency table's own counts, so the page agrees with itself
+        if key in out:
+            out[key]["rows"] = sum(a["stations"] for a in acs.values())
+            out[key]["rows_ok"] = sum(a["stations_ok"] for a in acs.values())
     return out
 
 
@@ -772,6 +814,8 @@ tfoot th,tfoot td{background:var(--th);font-size:13px}
 .note{border-left:3px solid #fde68a;background:#fffbeb;padding:8px 12px;margin:14px 0;font-size:14px;border-radius:0}
 details{margin:10px 0}summary{cursor:pointer;color:var(--s);font-size:14px}
 .crumb{font-size:14px}.meta{font-size:14px;color:var(--s)}
+table.acs td,table.acs th{padding:5px 10px}table.acs tr.off td{background:#fef3c7}table.acs tbody tr:nth-child(even){background:#f9fafb}
+details>summary{padding:6px 0}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{margin-top:48px;border-top:1px solid var(--b);padding-top:14px;font-size:13px;color:var(--f)}
 @media (max-width:640px){h1{font-size:24px}main{padding:20px 12px}}
@@ -1062,6 +1106,58 @@ def summary(st):
     return " ".join(out)
 
 
+def ac_section(st):
+    """For each election read into tables: its constituencies, as the Form 20s give them."""
+    if not st.get("acs"):
+        return ""
+    keys = sorted(st["acs"], key=lambda k: (k[0] != "assembly", -int(k[1]) if k[1].isdigit() else 0))
+    parts = []
+    for i, k in enumerate(keys):
+        acs = st["acs"][k]
+        if len(acs) < 10:  # a by-election or a few Forms read: not yet a table
+            continue
+        nota = k[1].isdigit() and int(k[1]) >= 2014  # NOTA is a column from the 2013 elections on
+        has_list = any(a["listed"] for a in acs.values())
+        st_tot = sum(a["stations"] for a in acs.values())
+        ok_tot = sum(a["stations_ok"] for a in acs.values())
+        votes = sum(a["valid_votes"] for a in acs.values())
+        rows = []
+        for n in sorted(acs):
+            a = acs[n]
+            cand = a["candidates"] - (1 if nota else 0) if a["candidates"] else 0
+            share = f"{a['stations_ok'] / a['stations']:.0%}" if a["stations"] else "—"
+            lst = (f'<td class="num">{a["listed"]:,}</td>' if a["listed"] else '<td class="num faint">—</td>') if has_list else ""
+            off = a["listed"] and a["stations"] and abs(a["stations"] - a["listed"]) > 0.1 * a["listed"]
+            if not a["stations"]:  # the Form is in, its table not yet read (a scan waiting for OCR)
+                rows.append(f'<tr><td class="num">{n}</td><td>{e(a["name"]) or "—"}</td>'
+                            f'<td class="num faint">not read yet</td>{lst}<td></td><td></td><td></td></tr>')
+                continue
+            rows.append(f'<tr{" class=off" if off else ""}><td class="num">{n}</td><td>{e(a["name"]) or "—"}</td>'
+                        f'<td class="num">{a["stations"]:,}</td>'
+                        f'{lst}<td class="num">{share}</td><td class="num">{cand or "—"}</td>'
+                        f'<td class="num">{a["valid_votes"]:,}</td></tr>')
+        head = ('<tr><th class="num">AC</th><th>Constituency</th><th class="num">Polling stations<div class="sub">'
+                'in the Form 20</div></th>' + ('<th class="num">Polling stations<div class="sub">in the CEO\'s list'
+                '</div></th>' if has_list else "") + '<th class="num">Rows that<div class="sub">add up</div></th>'
+                '<th class="num">Candidates</th><th class="num">Valid votes<div class="sub">at stations that add up'
+                '</div></th></tr>')
+        title = f"{HOUSE_NAME.get(k[0], k[0])} {k[1]}"
+        parts.append(f'<details{" open" if not parts else ""}><summary><b>{e(title)}</b> · {len(acs)} constituencies · '
+                     f'{st_tot:,} polling stations, {ok_tot / st_tot:.0%} adding up · {votes:,} valid votes</summary>'
+                     f'<div class="wrapx"><table class="acs"><thead>{head}</thead><tbody>{"".join(rows)}</tbody>'
+                     f'</table></div></details>')
+    if not parts:
+        return ""
+    return ('<h2 id="constituencies">Constituencies</h2><p class="faint" style="font-size:14px">From the Form 20s read '
+            'so far, one row an assembly constituency (for a Lok Sabha election, the constituency\'s part of it). '
+            'Polling stations are the Form\'s station rows; candidates are the columns that add up to the valid votes, '
+            'less NOTA from 2014; valid votes are those of the stations whose numbers add up, so they are short where '
+            'rows do not, and postal votes are not counted. These are our readings, not official results. A row in yellow '
+            'has more than 10% more or fewer stations than the CEO\'s list: most likely a page read twice or missed, '
+            'so its votes are not to be trusted yet.</p>'
+            + "".join(parts))
+
+
 def render_state(st):
     ae = st["code"] not in NO_ASSEMBLY
     pn = PUBLIC_NOTES.get(st["code"], "")
@@ -1078,6 +1174,7 @@ constituenc{"ies" if PCS.get(st["code"]) != 1 else "y"}</p>
 <h2>Lok Sabha elections</h2>{election_table(election_rows(st, ["parliament"]))}
 """ + (f"<h2>Assembly elections</h2>{election_table(election_rows(st, ['assembly']))}" if ae else "") + (
         f"<details><summary>By-elections ({len(byes)})</summary>{election_table(byes)}</details>" if byes else "") + f"""
+""" + ac_section(st) + f"""
 <h2>Polling-station lists</h2>
 <p class="faint" style="font-size:14px">{e(cap(src[1])) + "." if src[1] else ""} Newest first.</p>
 """ + ('<div class="wrapx"><table><thead><tr><th>List</th><th class="num">Stations</th><th>Files</th><th>Form</th></tr>'
@@ -1126,6 +1223,7 @@ def main():
     global CACHE
     CACHE = cache
     for s in states:
+        s["acs"] = read_acs(s)
         s["read"] = read_summary(s)
         s["probe"] = pr
     CACHE_FILE.write_text(json.dumps(cache, indent=0, sort_keys=True) + "\n")

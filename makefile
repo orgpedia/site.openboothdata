@@ -6,6 +6,8 @@
 #   make probe        look at new files (text or scanned, stations in a list) until none are left
 #   make publish      build, check, commit docs/ and src/, and push: the site updates in a minute or two
 #   make check        the files a published site needs
+#   make acs          the constituency figures from each repository's read Form 20s (where new ones were read)
+#   make update       all of it: make acs, then make publish
 
 SITE_URL ?= https://openboothdata.orgpedia.in
 ROOT     ?= ..
@@ -14,7 +16,11 @@ OLD_DATA ?= $(wildcard ../../data_ec_form20)
 PY       ?= python3
 BUILD     = $(PY) src/build.py --root $(ROOT) $(if $(OLD_DATA),--old-data $(OLD_DATA))
 
-.PHONY: all build preview probe publish check help
+# the ecform20 package with ecform20.acs (each state repository's own uv environment runs it)
+TEMPLATE_SRC ?= $(abspath ../template.ec-form20/packages/ecform20/src)
+FLOWS = $(wildcard $(ROOT)/*-form20/flow/form20/build_doc_/output)
+
+.PHONY: all build preview probe publish check acs update help
 
 all: build
 
@@ -42,5 +48,16 @@ check:
 	@test -f src/assets/share.jpg || echo "note: no src/assets/share.jpg yet; link previews have no picture"
 	@echo "docs/: $$(ls docs/states | wc -l | tr -d ' ') state pages, for $$(cat docs/CNAME)"
 
+acs:
+	@for out in $(FLOWS); do \
+	  task=$$(dirname "$$out"); repo=$$(cd "$$task/../../.." && pwd); tsv="$$task/review/f20_acs.tsv"; \
+	  if [ ! -f "$$tsv" ] || [ -n "$$(find "$$out" -name '*.govdoc.json.zst' -newer "$$tsv" -print -quit)" ]; then \
+	    echo "$$repo: reading the constituency figures from its Form 20s"; \
+	    (cd "$$repo" && PYTHONPATH="$(TEMPLATE_SRC)" uv run python -m ecform20.acs flow/form20/build_doc_) || exit 1; \
+	  else echo "$$repo: constituency figures up to date"; fi; \
+	done
+
+update: acs publish
+
 help:
-	@sed -n '1,9p' makefile
+	@sed -n '1,11p' makefile
