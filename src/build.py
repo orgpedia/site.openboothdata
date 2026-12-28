@@ -19,6 +19,7 @@ scanned, stations in a list) is kept in src/cache.json, by record key, so a late
 Only the Python standard library is needed, and poppler's pdffonts and pdftotext for new files.
 """
 import argparse
+import csv
 import html
 import json
 import os
@@ -26,7 +27,7 @@ import re
 import shutil
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -43,12 +44,12 @@ OLD_DATA = None                # set by --old-data: data_ec_form20, while it is 
 STATES = {
     "ap": ("Andhra Pradesh", "state"), "ar": ("Arunachal Pradesh", "state"), "as": ("Assam", "state"),
     "br": ("Bihar", "state"), "cg": ("Chhattisgarh", "state"), "ga": ("Goa", "state"),
-    "guj": ("Gujarat", "state"), "hr": ("Haryana", "state"), "hp": ("Himachal Pradesh", "state"),
-    "jh": ("Jharkhand", "state"), "kar": ("Karnataka", "state"), "kl": ("Kerala", "state"),
-    "mp": ("Madhya Pradesh", "state"), "mah": ("Maharashtra", "state"), "mn": ("Manipur", "state"),
+    "gj": ("Gujarat", "state"), "hr": ("Haryana", "state"), "hp": ("Himachal Pradesh", "state"),
+    "jh": ("Jharkhand", "state"), "ka": ("Karnataka", "state"), "kl": ("Kerala", "state"),
+    "mp": ("Madhya Pradesh", "state"), "mh": ("Maharashtra", "state"), "mn": ("Manipur", "state"),
     "ml": ("Meghalaya", "state"), "mz": ("Mizoram", "state"), "nl": ("Nagaland", "state"),
     "od": ("Odisha", "state"), "pb": ("Punjab", "state"), "rj": ("Rajasthan", "state"),
-    "sk": ("Sikkim", "state"), "tn": ("Tamil Nadu", "state"), "tel": ("Telangana", "state"),
+    "sk": ("Sikkim", "state"), "tn": ("Tamil Nadu", "state"), "tg": ("Telangana", "state"),
     "tr": ("Tripura", "state"), "up": ("Uttar Pradesh", "state"), "uk": ("Uttarakhand", "state"),
     "wb": ("West Bengal", "state"),
     "an": ("Andaman & Nicobar Islands", "ut"), "ch": ("Chandigarh", "ut"),
@@ -68,7 +69,7 @@ NOTES = {
     "ar": "Assembly 2024 files all return 404: to be checked.",
     "nl": "The download found no files this time, though an earlier trial listed 252: to be checked.",
     "hp": "The CEO site could not be reached.",
-    "mah": "Counted from mah-form20's import/ (its downloads moved there).",
+    "mh": "Counted from mh-form20's import/ (its downloads moved there).",
     "up": "Only Lok Sabha 2024 is on disk so far.",
 }
 
@@ -79,10 +80,10 @@ PS_SOURCE = {
     "od": ("csv", "GIS map service, with latitude and longitude"), "tn": ("csv", "dated lists 2021–2026, Lok Sabha 2024, 2019 and assembly 2016"),
     "kl": ("csv", "web pages per constituency"), "pb": ("csv", "PDF per constituency"),
     "as": ("csv", "assembly election 2026 (Excel file)"), "dl": ("csv", "web form by district"),
-    "tel": ("csv", "web form by district and constituency"), "nl": ("csv", "PDF per district"),
+    "tg": ("csv", "web form by district and constituency"), "nl": ("csv", "PDF per district"),
     "cg": ("csv", "2026 state-wide PDF and the Lok Sabha 2024 list"), "ga": ("csv", "one web table per roll publication"),
     "sk": ("csv", "one list per roll, 2019–2026, and the 2024 general election"), "ch": ("csv", "2027 web table and draft, and the 2024 PDF"), "ld": ("csv", "web table and the 2024 PDF"),
-    "guj": ("csv", "web form by constituency"),
+    "gj": ("csv", "web form by constituency"),
     "up": ("pdf", "district websites; Hindi in a legacy font or scanned"),
     "uk": ("pdf", "2026, Lok Sabha 2024 and yearly lists 2015–2024; Hindi in a legacy font"),
     "mp": ("pdf", "list 2025-26, PDF per constituency; Hindi in a legacy font"),
@@ -90,11 +91,11 @@ PS_SOURCE = {
     "rj": ("none", "the list is behind a CAPTCHA"),
     "br": ("none", "the list's link on the CEO site is broken (404)"),
     "wb": ("none", "the CEO search page does not load"), "ap": ("none", "the CEO map service is down (503)"),
-    "hp": ("none", "the CEO site cannot be reached"), "kar": ("none", "only Legislative Council lists are published"),
+    "hp": ("none", "the CEO site cannot be reached"), "ka": ("none", "only Legislative Council lists are published"),
     "jh": ("none", "only the 2003 list is published"), "ar": ("none", "only the 2006 roll is published"),
     "hr": ("none", "no list published"), "jk": ("none", "no list published"), "ml": ("none", "no list published"),
     "mz": ("none", "no list published"), "tr": ("none", "no list published"), "py": ("none", "no list published"),
-    "an": ("none", "no list published"), "la": ("none", "not looked at yet"), "mah": ("xlsx", "the CEO's list page, an Excel list per constituency (download_ps)"),
+    "an": ("none", "no list published"), "la": ("none", "not looked at yet"), "mh": ("xlsx", "the CEO's list page, an Excel list per constituency (download_ps)"),
 }
 
 
@@ -125,15 +126,15 @@ CEO = {
     "dd": ("https://ceodaman.nic.in", "https://ceodaman.nic.in/Form20.aspx"),
     "dl": ("https://ceodelhi.gov.in", "https://ceodelhi.gov.in/"),
     "ga": ("https://ceo.goa.gov.in", "https://ceo.goa.gov.in/form-20/"),
-    "guj": ("https://ceo.gujarat.gov.in", "https://ceo.gujarat.gov.in/Home/ElectionResult"),
+    "gj": ("https://ceo.gujarat.gov.in", "https://ceo.gujarat.gov.in/Home/ElectionResult"),
     "hp": ("https://himachal.nic.in", ""),
     "hr": ("https://ceoharyana.gov.in", "https://ceoharyana.gov.in/WebCMS/Start/1449"),
     "jh": ("https://ceojh.jharkhand.gov.in", "https://ceojh.jharkhand.gov.in/linkinfo/Past_election.aspx"),
     "jk": ("https://ceojk.nic.in", "https://ceojk.nic.in/Form-20.htm"),
-    "kar": ("https://ceo.karnataka.gov.in", "https://ceo.karnataka.gov.in/285/form-20/en"),
+    "ka": ("https://ceo.karnataka.gov.in", "https://ceo.karnataka.gov.in/285/form-20/en"),
     "kl": ("https://www.ceo.kerala.gov.in", "https://www.ceo.kerala.gov.in/elections"),
     "ld": ("https://ceolakshadweep.gov.in", "https://ceolakshadweep.gov.in/Users/lok_sabha_election_24"),
-    "mah": ("https://ceoelection.maharashtra.gov.in", "https://ceoelection.maharashtra.gov.in/SearchInfo/Form20.aspx"),
+    "mh": ("https://ceoelection.maharashtra.gov.in", "https://ceoelection.maharashtra.gov.in/SearchInfo/Form20.aspx"),
     "ml": ("https://ceomeghalaya.nic.in", "https://ceomeghalaya.nic.in/electionhistory.html"),
     "mn": ("https://ceomanipur.nic.in", "https://ceomanipur.nic.in/result_sheet_form20.aspx"),
     "mp": ("https://ceoelection.mp.gov.in", "https://ceoelection.mp.gov.in/"),
@@ -144,7 +145,7 @@ CEO = {
     "py": ("https://ceopuducherry.py.gov.in", "https://ceopuducherry.py.gov.in/stationwise_votes_polled.php"),
     "rj": ("https://election.rajasthan.gov.in", "https://election.rajasthan.gov.in/form2020.aspx"),
     "sk": ("https://ceo.sikkim.gov.in", "https://ceo.sikkim.gov.in/Election/ElectionDetails?EleID=4&Election=Form%2020"),
-    "tel": ("https://ceotelangana.nic.in", "https://ceotelangana.nic.in/Form20.html"),
+    "tg": ("https://ceotelangana.nic.in", "https://ceotelangana.nic.in/Form20.html"),
     "tn": ("https://elections.tn.gov.in", "https://elections.tn.gov.in/Form20.aspx"),
     "tr": ("https://ceotripura.nic.in", "https://ceotripura.nic.in/result-in-20"),
     "uk": ("https://ceo.uk.gov.in", "https://ceo.uk.gov.in/dummy-page-8/"),
@@ -155,12 +156,12 @@ CEO = {
 # constituencies). The union territories without an assembly: 0. Jammu and Kashmir had 87 before 2022's delimitation;
 # Andhra Pradesh 294 before Telangana (2014).
 ACS = {"la": 0, "an": 0, "ap": 175, "ar": 60, "as": 126, "br": 243, "cg": 90, "ch": 0, "dd": 0, "dl": 70, "ga": 40,
-       "guj": 182, "hp": 68, "hr": 90, "jh": 81, "jk": 90, "kar": 224, "kl": 140, "ld": 0, "mah": 288, "ml": 60,
-       "mn": 60, "mp": 230, "mz": 40, "nl": 60, "od": 147, "pb": 117, "py": 30, "rj": 200, "sk": 32, "tel": 119,
+       "gj": 182, "hp": 68, "hr": 90, "jh": 81, "jk": 90, "ka": 224, "kl": 140, "ld": 0, "mh": 288, "ml": 60,
+       "mn": 60, "mp": 230, "mz": 40, "nl": 60, "od": 147, "pb": 117, "py": 30, "rj": 200, "sk": 32, "tg": 119,
        "tn": 234, "tr": 60, "uk": 70, "up": 403, "wb": 294}
-PCS = {"la": 1, "an": 1, "ap": 25, "ar": 2, "as": 14, "br": 40, "cg": 11, "ch": 1, "dd": 2, "dl": 7, "ga": 2, "guj": 26,
-       "hp": 4, "hr": 10, "jh": 14, "jk": 5, "kar": 28, "kl": 20, "ld": 1, "mah": 48, "ml": 2, "mn": 2, "mp": 29,
-       "mz": 1, "nl": 1, "od": 21, "pb": 13, "py": 1, "rj": 25, "sk": 1, "tel": 17, "tn": 39, "tr": 2, "uk": 5,
+PCS = {"la": 1, "an": 1, "ap": 25, "ar": 2, "as": 14, "br": 40, "cg": 11, "ch": 1, "dd": 2, "dl": 7, "ga": 2, "gj": 26,
+       "hp": 4, "hr": 10, "jh": 14, "jk": 5, "ka": 28, "kl": 20, "ld": 1, "mh": 48, "ml": 2, "mn": 2, "mp": 29,
+       "mz": 1, "nl": 1, "od": 21, "pb": 13, "py": 1, "rj": 25, "sk": 1, "tg": 17, "tn": 39, "tr": 2, "uk": 5,
        "up": 80, "wb": 42}
 GENERAL = ("parliament", "parliament_bye")
 ASSEMBLY = ("assembly", "assembly_bye")
@@ -259,10 +260,14 @@ def count_stations(states, cache):
     for st in states:
         for v in ((st.get("ps") or {}).get("lists") or {}).values():
             n = 0
+            v["by_unit"] = by = {}  # stations in each constituency's part of the list, where we can count them
             for r in v["rows"]:
+                unit = re.sub(r"-\d+$", "", r["record_key"].split(".")[2])
                 if r.get("stations"):
                     n += r["stations"]
+                    by[unit] = by.get(unit, 0) + r["stations"]
                     continue
+                before = n
                 for f in r.get("files") or []:
                     if f.get("kind") != "csv":
                         continue
@@ -275,6 +280,8 @@ def count_stations(states, cache):
                         c = _count_lines(p)
                         sc[f["name"]] = [tag, c]
                         n += c
+                if n > before:
+                    by[unit] = by.get(unit, 0) + n - before
             v["stations"] = n
         ls = ((st.get("ps") or {}).get("lists") or {})
         if ls:  # the newest list that has a count
@@ -337,6 +344,22 @@ def _probe_file(p):
 
 
 
+def _measured(st):
+    """{record key: kind} from the repository's own measures of its PDFs (import/infos/.../pdfinfos.jsonl): a scan has
+    fewer than 20 words a page, or half its pages or more under a large image (as the template's unread.py)."""
+    out = {}
+    for f in (Path(st["repo"]) / "import" / "infos" / st["code"] / "form20").glob("*/pdfinfos.jsonl"):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            n = r.get("page_count") or 0
+            if not n or r.get("status") == "failed":
+                continue
+            scan = (r.get("word_count") or 0) < 20 * n or 2 * (r.get("pages_with_large_images") or 0) >= n
+            old = any(LEGACY_FONTS.search(x.get("name") or "") for x in r.get("fonts") or [])
+            out[r["record_key"]] = "scan" if scan else "legacy" if old else "text"
+    return out
+
+
 def probe(states, cache, budget=150.0):
     """{(code, election, year): {kind: files}} for every Form 20 file, from cache.json (by record key and size), and
     by looking at new files for up to `budget` seconds (run again to finish)."""
@@ -344,6 +367,7 @@ def probe(states, cache, budget=150.0):
     pc = cache.setdefault("probe", {})
     plan, todo = {}, []
     for st in states:
+        measured = _measured(st)
         for key, files in st["files"].items():
             if key[1] == "year_unknown":
                 continue
@@ -352,7 +376,10 @@ def probe(states, cache, budget=150.0):
                 rk, size = r["record_key"], r.get("size")
                 got.append(rk)
                 hit = pc.get(rk)
-                if hit and hit[0] == size:
+                if hit and hit[0] == size and hit[1]:
+                    continue
+                if measured.get(rk):
+                    pc[rk] = [size, measured[rk]]
                     continue
                 ext = "." + (r.get("format") or "pdf")
                 p = _local(st["repo"], st["code"], "form20", part, rk + ext) or _old(r.get("from_folder"))
@@ -369,7 +396,8 @@ def probe(states, cache, budget=150.0):
             if time.time() - start > budget:
                 break
             for (rk, size, _), kind in pool.map(one, todo[k:k + 64]):
-                pc[rk] = [size, kind]
+                if kind:  # not known (pdffonts not installed): looked at again next time
+                    pc[rk] = [size, kind]
                 done += 1
     if len(todo) - done:
         print(f"probe: looked at {done:,} files; {len(todo) - done:,} left, run make probe to finish", file=sys.stderr)
@@ -466,6 +494,61 @@ def _station_rows(status_path):
     return rc[doc.name][1], rc[doc.name][2]
 
 
+# the three checks of each Form (python -m ecform20.checks), in the elections from 2014 on
+CHECKS = (("rows", "Rows", "each polling station's votes add up to its total"),
+          ("totals", "Totals", "each candidate's votes add up to the Form's own total"),
+          ("official", "Official", "each candidate's votes match the Election Commission's figure"))
+CANNOT = {
+    "no_table": "no table has been read yet",
+    "by_round": "this Form gives votes by round of counting, not by polling station",
+    "no_total_column": "the rows have no total we could find",
+    "no_total_row": "we found no row of totals in the Form",
+    "partial_total": "the only totals we found are of some of the stations",
+    "total_with_postal": "the Form's only total has the postal votes in it",
+    "no_official_figure": "we have no official figure to compare with",
+    "no_machine_votes": "the official figure does not give the machine votes by themselves",
+    "not_one_constituency": "this file covers more than one assembly constituency",
+}
+CAUSE = {
+    "rows_missed": "we missed some polling stations when reading the Form",
+    "rows_extra": "we counted a row twice, or read a number wrong",
+    "columns_shifted": "a cell was lost when reading some rows, so votes are under the wrong candidate",
+    "misread_number": "some numbers were read wrong",
+    "stations_missing": "some polling stations are missing, from the Form's file or from our reading of it",
+    "form_differs": "we read the Form as printed, and its total is not the official figure",
+    "other_constituency": "this file is another constituency's Form",
+    "whole_seat": "this file is for the whole Lok Sabha constituency",
+    "candidate_count": "the Form's candidates, as read, are not as many as the official list's",
+    "row_total_wrong": "the totals agree, so it is only some rows' own printed totals that do not fit",
+    "unclear": "not clear yet",
+}
+
+
+def read_checks(st):
+    """st["checks"]: {(election, year): {ac number: {"rows": "pass"/"fail"/"cannot", ..., "files": [a line of
+    review/f20_checks.tsv each]}}}, and st["check_details"]: {file: its line of f20_checks.jsonl}."""
+    review = st["repo"] / "flow" / "form20" / "build_doc_" / "review"
+    st["checks"], st["check_details"] = {}, {}
+    try:
+        lines = (review / "f20_checks.tsv").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    st["check_details"] = {r["file"]: r for r in _jsonl(review / "f20_checks.jsonl")}
+    head = lines[0].split("\t") if lines else []
+    for line in lines[1:]:
+        f = dict(zip(head, line.split("\t")))
+        u, n = _unit(f["file"])
+        if u != "ac":
+            continue
+        a = st["checks"].setdefault(_part_key(f["election"], HOUSE_OF), {}).setdefault(n, {"files": []})
+        a["files"].append(f)
+    for acs in st["checks"].values():
+        for a in acs.values():  # a constituency in two files: the worse of the two
+            for c, _, _ in CHECKS:
+                got = [f[c] for f in a["files"]]
+                a[c] = next((x for x in ("fail", "cannot", "pass") if x in got), "cannot")
+
+
 def read_acs(st):
     """{(election, year): {ac number: figures}} from the flow's review/f20_acs.tsv (python -m ecform20.acs), with each
     constituency's name from the import's records, and its stations in the CEO's list where there is one."""
@@ -474,19 +557,23 @@ def read_acs(st):
     try:
         lines = tsv.read_text(encoding="utf-8").splitlines()
     except OSError:
-        return out
+        lines = []
     head = lines[0].split("\t") if lines else []
-    names, listed = {}, {}
+    figures = {f["file"]: f for f in (dict(zip(head, line.split("\t"))) for line in lines[1:])}
+    # the checks count the stations better (a row of postal votes is not one): theirs where there are any
+    for acs in st.get("checks", {}).values():
+        for a in acs.values():
+            figures.update({f["file"].removesuffix(".form20") if f["file"].removesuffix(".form20") in figures
+                            else f["file"]: f for f in a["files"]})
+    if not figures:
+        return out
+    names = {}
     for p in (st["repo"] / "import" / "infos" / st["code"] / "form20").glob("*/urlinfos.jsonl"):
         for r in _jsonl(p):
             if r.get("ac_name"):
                 names[(p.parent.name, r["record_key"].split(".")[2])] = r["ac_name"]
-    for v in ((st.get("ps") or {}).get("lists") or {}).values():
-        for r in v["rows"]:
-            if r.get("stations"):
-                listed[(v["part"], r["record_key"].split(".")[2])] = r["stations"]
-    for line in lines[1:]:
-        f = dict(zip(head, line.split("\t")))
+    probe_c = CACHE.get("probe", {})
+    for f in figures.values():
         u, n = _unit(f["file"])
         if u != "ac":
             continue
@@ -494,13 +581,22 @@ def read_acs(st):
         key = _part_key(f["election"], HOUSE_OF)
         num_ = lambda x: int(x) if x.isdigit() else 0
         base = re.sub(r"-\d+$", "", unit)  # a constituency's second file (ac12-2) adds to its first
-        a = out.setdefault(key, {}).setdefault(n, {
-            "name": names.get((f["election"], base), ""), "stations": 0, "stations_ok": 0, "candidates": 0,
-            "valid_votes": 0, "listed": listed.get((f["election"], base), 0)})
+        if key not in out:
+            ls = lists_for(st, key)
+            st.setdefault("acs_list", {})[key] = ls[0] if ls else None
+            out[key] = {}
+        lst = st["acs_list"][key]
+        a = out[key].setdefault(n, {
+            "name": names.get((f["election"], base), "") or f.get("name", ""), "stations": 0, "stations_ok": 0, "candidates": 0,
+            "valid_votes": 0, "listed": (lst[1].get("by_unit") or {}).get(base, 0) if lst else 0, "kinds": []})
+        kind = (probe_c.get(f["file"]) or [None, ""])[1]
+        if kind:
+            a["kinds"].append(kind)
         a["stations"] += num_(f["stations"])
         a["stations_ok"] += num_(f["stations_ok"])
         a["valid_votes"] += num_(f["valid_votes"])
         a["candidates"] = a["candidates"] or num_(f.get("candidates", ""))
+        a["official"] = a.get("official") or num_(f.get("eci_candidates", ""))
     return out
 
 
@@ -520,31 +616,39 @@ def read_summary(st):
             r["read"] += 1
             if not any(v.get("severity") == "error" for v in (d.get("issues") or {}).get("by_code", {}).values()):
                 r["clean"] += 1
-            n, ok = _station_rows(f)
+            # not where the checks were made: their counts are taken below, and the Form need not be opened
+            n, ok = (0, 0) if key in st.get("checks", {}) else _station_rows(f)
             r["rows"] += n
             r["rows_ok"] += ok
     for key, acs in st.get("acs", {}).items():  # the constituency table's own counts, so the page agrees with itself
         if key in out:
             out[key]["rows"] = sum(a["stations"] for a in acs.values())
             out[key]["rows_ok"] = sum(a["stations_ok"] for a in acs.values())
+    for key, acs in st.get("checks", {}).items():  # and the checks' own, where they were made
+        if key in out:
+            out[key]["clean"] = sum(a["rows"] == "pass" and "fail" not in (a["totals"], a["official"])
+                                    for a in acs.values())
+    # the elections given as web pages or spreadsheets (Jharkhand and Jammu and Kashmir, 2014) are not in the flow: from
+    # their CSVs' summary, where "clean" is an official vote that agrees exactly
+    for f in (st["repo"] / "csv").glob("*/summary.csv"):
+        key = _part_key(f.parent.name, HOUSE_OF)
+        if key in out:
+            continue
+        with open(f, encoding="utf-8", newline="") as fh:
+            rows = [r for r in csv.DictReader(fh) if (r.get("stations") or "0").isdigit()]
+        num_ = lambda x: int(x) if (x or "").isdigit() else 0
+        out[key] = {"n": len(rows), "read": len(rows), "clean": sum(r["check"] == "pass" for r in rows),
+                    "rows": sum(num_(r["stations"]) for r in rows),
+                    "rows_ok": sum(num_(r["stations_adding_up"]) for r in rows)}
     return out
 
 
 # ------------------------------------------------- polling-station lists for an election
 def lists_for(st, key):
-    """The polling-station lists that go with an election: one published for it, or a roll revision of the
-    election's year or the year before. Newest first."""
-    ps = (st.get("ps") or {}).get("lists") or {}
-    el, year = key
-    out = []
-    for (lel, lyr), v in ps.items():
-        if not (v.get("csvs") or v.get("pdfs") or v.get("xlsx") or v.get("stations")):
-            continue
-        if lel == el and lyr == year:
-            out.append(((0, lyr), (lel, lyr), v))
-        elif lel == "revision" and year.isdigit() and lyr[:4].isdigit() and int(lyr[:4]) in (int(year), int(year) - 1):
-            out.append(((1, lyr), (lel, lyr), v))
-    return [(k, v) for _, k, v in sorted(out, key=lambda x: (x[0][0], [-ord(c) for c in x[0][1]]))]
+    """The polling-station list published for this very election, [(key, list)], or []. A roll revision of about that
+    time is not the election's: the state's page names every list, and a reader decides."""
+    v = ((st.get("ps") or {}).get("lists") or {}).get(key)
+    return [(key, v)] if v and (v.get("csvs") or v.get("pdfs") or v.get("xlsx") or v.get("stations")) else []
 
 
 def list_title(k, v):
@@ -593,7 +697,8 @@ def proc(st, key):
     n, of, _ = form20_cover(st, key)
     if not (r and r["read"] and (not of or r["read"] / of >= 0.5)):
         return ""
-    return "checked" if of and r["clean"] / of >= 0.95 else "read"
+    # of the Forms read when they are more: tables by assembly constituency, from files by Lok Sabha constituency
+    return "checked" if of and r["clean"] / max(of, r["n"]) >= 0.95 else "read"
 
 
 def explain(st, key):
@@ -613,7 +718,8 @@ def explain(st, key):
         parts.append(f"Files: {ez[2]}.")
     ls = lists_for(st, key)
     if ls:
-        parts.append(f"Polling stations: list {list_title(*ls[0])}.")
+        n = ls[0][1].get("stations")
+        parts.append(f"Polling-station list: {list_title(*ls[0])}" + (f", {n:,} stations." if n else ", not parsed yet."))
     r = st["read"].get(key)
     if r and r["read"]:
         parts.append(f"Read: {r['read']:,} Forms, {r['clean']:,} adding up"
@@ -630,14 +736,23 @@ def cap(s):
     return s[:1].upper() + s[1:]
 
 
-def mark(av, title="", year="", ocr=None, pr=""):
+def booths_of(st, key):
+    """The election's own list of polling stations: 'parsed' (its stations are in a table), 'listed' (there, not
+    parsed yet) or ''."""
+    ls = lists_for(st, key)
+    return ("parsed" if ls[0][1].get("stations") else "listed") if ls else ""
+
+
+def mark(av, title="", year="", ocr=None, pr="", ps=""):
     """An election's box: its colour says whether the Form 20s are there; a dot (top right) whether they are
-    scanned; a square (bottom right) whether they have been read, and whether the numbers add up."""
+    scanned; a square (bottom right) whether they have been read, and whether the numbers add up; a diamond (top left)
+    whether there is a list of its polling stations."""
     y = f'<span class="yr">{e(year)}</span>' if year else ""
     dot = ""
     if ocr is not None and ocr > 0:
         dot = f'<span class="ocr {"most" if ocr >= 0.5 else "some"}" aria-hidden="true"></span>'
     sq = f'<span class="pr {pr}" aria-hidden="true">{"✓" if pr == "checked" else ""}</span>' if pr else ""
+    sq += f'<span class="bo {ps}" aria-hidden="true"></span>' if ps else ""
     return (f'<span class="m {av}" title="{e(title)}" aria-label="{e(title or AV_NAME[av])}">'
             f'<span class="g" aria-hidden="true">{AV_MARK[av]}</span>{y}{dot}{sq}</span>')
 
@@ -645,7 +760,7 @@ def mark(av, title="", year="", ocr=None, pr=""):
 def emark(st, key, year=""):
     """An election's mark, with its tooltip and OCR dot."""
     return mark(avail(st, key), explain(st, key), year, scanned_share(st["probe"].get((st["code"],) + key)),
-                proc(st, key))
+                proc(st, key), booths_of(st, key))
 
 
 def ae_years(st):
@@ -659,12 +774,13 @@ def legend():
     done = (li(mark("full", ocr=0.6), "Mostly scanned", "a dot: most files are images, or Hindi in an old font, and "
                 "have to be read by OCR; a hollow dot: some are; no dot: every file has text, or is a spreadsheet")
             + "".join(li(mark("full", pr=c), n, d) for c, n, d in PROC))
-    lists = (li('<span class="ps table">table</span>', "Polling-station list, as a table", "stations we can count")
-             + li('<span class="ps pdf">PDF</span>', "Polling-station list, as PDFs", "still to be read")
-             + li('<span class="dash">—</span>', "No list", "none published, or none found yet"))
+    booths = (li(mark("full", ps="parsed"), "Polling-station list, parsed", "a filled diamond: the list published for this election, read into a table")
+              + li(mark("full", ps="listed"), "Polling-station list, not parsed yet", "a hollow diamond: the list published for this election is here, "
+                   "still to be read")
+              + li(mark("full"), "No diamond", "we have no list published for this election. Lists of other dates are on the state's page"))
     return (f'<h3>Is it there? The colour of the box</h3><ul class="legend">{there}</ul>'
             f'<h3>What is in it, and what has been done: the marks on the box</h3><ul class="legend">{done}</ul>'
-            f'<h3>The polling-station list: the last column</h3><ul class="legend">{lists}</ul>')
+            f'<h3>Its polling stations: the diamond</h3><ul class="legend">{booths}</ul>')
 
 
 def ceo_links(st, short=False):
@@ -690,45 +806,27 @@ def grid(states):
         ut = ' <span class="ut">UT</span>' if st["kind"] == "ut" else ""
         rows.append(f'<tr><th scope="row"><a class="snm" href="{STATE_DIR}/{st["code"]}.html">{e(st["name"])}</a>{ut}'
                     f'<div class="sub">{units_line(st)}</div></th>'
-                    f'{ls}<td class="gap"></td>{ae}<td class="gap"></td><td class="c">{ps_cell(st)}</td></tr>')
+                    f'{ls}<td class="gap"></td>{ae}</tr>')
     tot = []
+    booths = [f'<td class="c"><b>{sum(bool(booths_of(s, ("parliament", y))) for s in states)}</b></td>' for y in LS_YEARS]
     for y in LS_YEARS:
         n = sum(avail(s, ("parliament", y)) == "full" for s in states)
         tot.append(f'<td class="c"><b>{n}</b></td>')
     return (f'<table class="grid"><thead><tr><th rowspan="2" scope="col">State</th>'
             f'<th colspan="{len(LS_YEARS)}" class="grp">Lok Sabha</th><th class="gap"></th>'
-            f'<th colspan="{AE_SHOWN}" class="grp">Assembly · the last {AE_SHOWN}</th><th class="gap"></th>'
-            f'<th rowspan="2" class="c">Polling-<br>station list</th></tr>'
+            f'<th colspan="{AE_SHOWN}" class="grp">Assembly · the last {AE_SHOWN}</th></tr>'
             f'<tr>{head}<th class="gap"></th>' + '<th class="c faint">latest</th>' + '<th class="c faint"></th>' * (AE_SHOWN - 1)
-            + f'<th class="gap"></th></tr></thead><tbody>{"".join(rows)}</tbody>'
+            + f'</tr></thead><tbody>{"".join(rows)}</tbody>'
             f'<tfoot><tr><th scope="row">States with every Form 20</th>{"".join(tot)}<td class="gap"></td>'
-            f'<td colspan="{AE_SHOWN}"></td><td class="gap"></td>'
-            f'<td class="c"><b>{sum(1 for s in states if ps_latest(s))}</b></td></tr></tfoot></table>')
+            f'<td colspan="{AE_SHOWN}"></td></tr>'
+            f'<tr><th scope="row">Lok Sabha elections with a polling-station list</th>{"".join(booths)}<td class="gap"></td>'
+            f'<td colspan="{AE_SHOWN}"></td></tr></tfoot></table>')
 
 
 def units_line(st):
     acs, pcs = ACS.get(st["code"]) or 0, PCS.get(st["code"]) or 0
     pc = f"{pcs} PC{'s' if pcs != 1 else ''}"
     return f"{acs} ACs · {pc}" if acs else f"Lok Sabha only · {pc}"
-
-
-def ps_latest(st):
-    """The newest polling-station list with any file: (key, list), or None."""
-    ls = [(k, v) for k, v in ((st.get("ps") or {}).get("lists") or {}).items()
-          if v.get("csvs") or v.get("pdfs") or v.get("xlsx") or v.get("stations")]
-    return sorted(ls, key=lambda kv: list_sort(kv[0]))[0] if ls else None
-
-
-def ps_cell(st):
-    got = ps_latest(st)
-    if not got:
-        return '<span class="dash" title="No polling-station list yet">—</span>'
-    k, v = got
-    table = bool(v.get("stations"))
-    when = re.sub(r"\D.*", "", k[1]) if k[1][:4].isdigit() else ("now" if k[1] == "current" else k[1])
-    title = cap(list_title(k, v)) + (f": {v['stations']:,} stations" if table else ": PDFs, not yet counted")
-    return (f'<span class="ps {"table" if table else "pdf"}" title="{e(title)}">{"table" if table else "PDF"}</span>'
-            f'<div class="sub">{e(when)}</div>')
 
 
 def bars(states):
@@ -792,8 +890,8 @@ border-radius:5px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-w
 .m.full{background:#bbf7d0;border-color:#4ade80;color:#14532d}
 .pr{position:absolute;bottom:-5px;right:-5px;width:12px;height:12px;border-radius:2px;border:1.5px solid #fff;font-size:8px;line-height:9px;color:#fff;text-align:center}
 .pr.read{background:#2563eb}.pr.checked{background:#15803d}
-.ps{display:inline-block;font-size:12px;font-weight:600;border-radius:4px;padding:1px 7px}
-.ps.table{background:#bbf7d0;color:#14532d}.ps.pdf{background:#fef3c7;color:#92400e}
+.bo{position:absolute;top:-5px;left:-5px;width:9px;height:9px;transform:rotate(45deg);border:1.5px solid #c2410c;background:#fff}
+.bo.parsed{background:#c2410c}
 .wrapx{overflow-x:auto;background:#fff;border:1px solid var(--b);border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--b);text-align:left;vertical-align:middle}
@@ -816,6 +914,11 @@ details{margin:10px 0}summary{cursor:pointer;color:var(--s);font-size:14px}
 .crumb{font-size:14px}.meta{font-size:14px;color:var(--s)}
 table.acs td,table.acs th{padding:5px 10px}table.acs tr.off td{background:#fef3c7}table.acs tbody tr:nth-child(even){background:#f9fafb}
 details>summary{padding:6px 0}
+.ck{display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:4px;font-weight:700;font-size:13px;margin-right:3px}
+.ck.pass{background:#f0fdf4;color:#15803d}.ck.fail{background:#fef2f2;color:#b91c1c}.ck.cannot{background:#f3f4f6;color:#4b5563}
+.cks{white-space:nowrap;text-decoration:none}p.cks{white-space:normal}.bad{color:#b91c1c}
+section.fail{border-top:1px solid #e5e7eb;padding:8px 0 14px;scroll-margin-top:80px}section.fail h3{margin:10px 0 6px}
+.jump a{display:inline-block;margin:0 8px 6px 0}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 footer{margin-top:48px;border-top:1px solid var(--b);padding-top:14px;font-size:13px;color:var(--f)}
 @media (max-width:640px){h1{font-size:24px}main{padding:20px 12px}}
@@ -838,7 +941,7 @@ PUBLISHER = "Orgpedia Foundation"
 
 
 def page(title, body, up="", desc="", path="index.html", ld=None):
-    """A whole HTML page. `path` is the page's place in the site (index.html, about.html, states/mah.html)."""
+    """A whole HTML page. `path` is the page's place in the site (index.html, about.html, states/mh.html)."""
     url = f"{SITE_URL}/{'' if path == 'index.html' else path}" if SITE_URL else ""
     tags = [f'<meta name="description" content="{e(desc)}">',
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="{e(SITE_NAME)}">',
@@ -986,7 +1089,7 @@ polling station, and the <b>list of polling stations</b>, which says where each 
 <h2 id="grid">Every state, election by election</h2>
 <p class="goal">Each box is one election. <b>Its colour says only whether the Form 20s are there</b>: green, every
 one; yellow, some; empty, none yet. The small marks on a box say what is in the files and what has been done with
-them. The last column is each state's latest polling-station list. Click a state for the details.</p>
+them; a diamond, that there is a list of its polling stations, filled once it is parsed. Click a state for the details.</p>
 <div class="wrapx">{grid(states)}</div>
 <h2 id="marks">What the marks mean</h2>
 <p class="faint" style="font-size:14px;margin:0">Hover over a box for its numbers.</p>
@@ -1059,7 +1162,7 @@ def election_rows(st, houses):
         ls = lists_for(st, k)
         if ls:
             (lk, lv_), more = ls[0], len(ls) - 1
-            cnt = f"{lv_['stations']:,} stations" if lv_.get("stations") else "PDF, not counted"
+            cnt = f"{lv_['stations']:,} stations" if lv_.get("stations") else "not parsed yet"
             psl = f"{e(cap(list_title(lk, lv_)))}<div class='sub'>{cnt}" + (f" · {more} more" if more else "") + "</div>"
         else:
             psl = '<span class="faint">—</span>'
@@ -1106,56 +1209,234 @@ def summary(st):
     return " ".join(out)
 
 
+FILE_KIND = {"text": ("text", "easy"), "table": ("table", "easy"), "scan": ("scanned", "hard"),
+             "legacy": ("old Hindi font", "hard")}
+
+
 def ac_section(st):
-    """For each election read into tables: its constituencies, as the Form 20s give them."""
+    """For each election read into tables: its constituencies, as the Form 20s give them, beside the polling-station
+    list that goes with the election."""
     if not st.get("acs"):
         return ""
     keys = sorted(st["acs"], key=lambda k: (k[0] != "assembly", -int(k[1]) if k[1].isdigit() else 0))
     parts = []
-    for i, k in enumerate(keys):
+    for k in keys:
         acs = st["acs"][k]
         if len(acs) < 10:  # a by-election or a few Forms read: not yet a table
             continue
         nota = k[1].isdigit() and int(k[1]) >= 2014  # NOTA is a column from the 2013 elections on
-        has_list = any(a["listed"] for a in acs.values())
+        lst = (st.get("acs_list") or {}).get(k)
+        chk = (st.get("checks") or {}).get(k)
         st_tot = sum(a["stations"] for a in acs.values())
         ok_tot = sum(a["stations_ok"] for a in acs.values())
         votes = sum(a["valid_votes"] for a in acs.values())
+        kinds = Counter(x for a in acs.values() for x in a["kinds"][:1])
         rows = []
         for n in sorted(acs):
             a = acs[n]
-            cand = a["candidates"] - (1 if nota else 0) if a["candidates"] else 0
-            share = f"{a['stations_ok'] / a['stations']:.0%}" if a["stations"] else "—"
-            lst = (f'<td class="num">{a["listed"]:,}</td>' if a["listed"] else '<td class="num faint">—</td>') if has_list else ""
+            ks = list(dict.fromkeys(a["kinds"]))
+            kind = " ".join(f'<span class="ease {FILE_KIND[x][1]}">{FILE_KIND[x][0]}</span>' for x in ks if x in FILE_KIND)
+            if lst:
+                listed = (f'<td class="num">{a["listed"]:,}</td>' if a["listed"]
+                          else '<td class="num faint">not in the list</td>')
+            else:
+                listed = '<td class="num faint">no list</td>'
+            cand = a.get("official") or (a["candidates"] - (1 if nota else 0) if a["candidates"] else 0)
+            share = f"{a['stations_ok'] / a['stations']:.0%}" if a["stations"] else ""
             off = a["listed"] and a["stations"] and abs(a["stations"] - a["listed"]) > 0.1 * a["listed"]
+            lead = f'<td class="num">{n}</td><td>{e(a["name"]) or "—"}</td><td>{kind or "—"}</td>'
             if not a["stations"]:  # the Form is in, its table not yet read (a scan waiting for OCR)
-                rows.append(f'<tr><td class="num">{n}</td><td>{e(a["name"]) or "—"}</td>'
-                            f'<td class="num faint">not read yet</td>{lst}<td></td><td></td><td></td></tr>')
+                why = "no table found yet" if "text" in a["kinds"] else "not read yet"  # a text PDF was read
+                rows.append(f'<tr>{lead}<td class="num faint">{why}</td>{listed}<td></td><td></td><td></td>'
+                            f'{"<td></td>" if chk else ""}</tr>')
                 continue
-            rows.append(f'<tr{" class=off" if off else ""}><td class="num">{n}</td><td>{e(a["name"]) or "—"}</td>'
-                        f'<td class="num">{a["stations"]:,}</td>'
-                        f'{lst}<td class="num">{share}</td><td class="num">{cand or "—"}</td>'
-                        f'<td class="num">{a["valid_votes"]:,}</td></tr>')
-        head = ('<tr><th class="num">AC</th><th>Constituency</th><th class="num">Polling stations<div class="sub">'
-                'in the Form 20</div></th>' + ('<th class="num">Polling stations<div class="sub">in the CEO\'s list'
-                '</div></th>' if has_list else "") + '<th class="num">Rows that<div class="sub">add up</div></th>'
+            rows.append(f'<tr{" class=off" if off else ""}>{lead}<td class="num">{a["stations"]:,}</td>{listed}'
+                        f'<td class="num">{share}</td><td class="num">{cand or "—"}</td>'
+                        f'<td class="num">{a["valid_votes"]:,}</td>'
+                        + (f'<td class="chk">{check_marks(st, k, n, chk.get(n))}</td>' if chk else "") + '</tr>')
+        head = ('<tr><th class="num">AC</th><th>Constituency</th><th>Form 20<div class="sub">text or scanned</div></th>'
+                '<th class="num">Polling stations<div class="sub">in the Form 20</div></th>'
+                '<th class="num">Polling stations<div class="sub">in the list</div></th>'
+                '<th class="num">Rows that<div class="sub">add up</div></th>'
                 '<th class="num">Candidates</th><th class="num">Valid votes<div class="sub">at stations that add up'
-                '</div></th></tr>')
+                '</div></th>' + ('<th>Checks<div class="sub">rows · totals · official</div></th>' if chk else "") + '</tr>')
+        if lst:
+            (lk, lv) = lst
+            about_list = (f"polling-station list: {list_title(lk, lv)}"
+                          + (f", {lv['stations']:,} stations" if lv.get("stations") else ", not parsed yet"))
+        else:
+            about_list = "no polling-station list for this election"
+        files = ", ".join(f"{kinds[x]} {FILE_KIND[x][0]}" for x in ("text", "scan", "legacy", "table") if kinds.get(x))
         title = f"{HOUSE_NAME.get(k[0], k[0])} {k[1]}"
-        parts.append(f'<details{" open" if not parts else ""}><summary><b>{e(title)}</b> · {len(acs)} constituencies · '
-                     f'{st_tot:,} polling stations, {ok_tot / st_tot:.0%} adding up · {votes:,} valid votes</summary>'
+        parts.append(f'<details{" open" if not parts else ""}><summary><b>{e(title)}</b> · {len(acs)} constituencies'
+                     f'{" (" + e(files) + ")" if files else ""} · '
+                     + (f'{st_tot:,} polling stations, {ok_tot / st_tot:.0%} adding up · {votes:,} valid votes'
+                        if st_tot else 'not read yet')
+                     + f' · {e(about_list)}</summary>'
                      f'<div class="wrapx"><table class="acs"><thead>{head}</thead><tbody>{"".join(rows)}</tbody>'
                      f'</table></div></details>')
     if not parts:
         return ""
     return ('<h2 id="constituencies">Constituencies</h2><p class="faint" style="font-size:14px">From the Form 20s read '
             'so far, one row an assembly constituency (for a Lok Sabha election, the constituency\'s part of it). '
-            'Polling stations are the Form\'s station rows; candidates are the columns that add up to the valid votes, '
-            'less NOTA from 2014; valid votes are those of the stations whose numbers add up, so they are short where '
-            'rows do not, and postal votes are not counted. These are our readings, not official results. A row in yellow '
-            'has more than 10% more or fewer stations than the CEO\'s list: most likely a page read twice or missed, '
-            'so its votes are not to be trusted yet.</p>'
+            '"Text or scanned" is whether the Form 20 PDF has text we can read directly, or is an image read by OCR. '
+            'Polling stations are the Form\'s station rows, beside the stations of the polling-station list that goes '
+            'with the election, where there is one. Candidates are those of the official list where we have it, else the columns that add up to the valid votes, less NOTA '
+            'from 2014; valid votes are those of the stations whose numbers add up, so they are short where rows do '
+            'not, and postal votes are not counted. These are our readings, not official results. A row in yellow has '
+            'more than 10% more or fewer stations than the list: most likely a page read twice or missed, so its votes '
+            'are not to be trusted yet.</p>'
             + "".join(parts))
+
+
+def check_page(st, k):
+    return f"checks/{st['code']}-{ {'parliament': 'ls', 'assembly': 'ae'}.get(k[0], k[0].replace('_', '-')) }-{k[1]}.html"
+
+
+def check_marks(st, k, n, a):
+    """The three marks of a constituency; the failed ones lead to what is wrong."""
+    if not a:
+        return '<span class="faint">—</span>'
+    out = []
+    for c, name, _ in CHECKS:
+        why = next((CANNOT.get(f[c + "_why"], "") for f in a["files"] if f[c] == "cannot"), "")
+        text = {"pass": f"{name}: pass", "fail": f"{name}: does not match", "cannot": f"{name}: cannot be checked"
+                + (f", {why}" if why else "")}[a[c]]
+        sign = {"pass": "✓", "fail": "✗", "cannot": "–"}[a[c]]
+        out.append(f'<span class="ck {a[c]}" role="img" aria-label="{e(text)}" title="{e(text)}">{sign}</span>')
+    marks = "".join(out)
+    if "fail" in (a["rows"], a["totals"], a["official"]):
+        return f'<a class="cks" href="../{check_page(st, k)}#ac{n}">{marks}<span class="sub"> see why</span></a>'
+    return f'<span class="cks">{marks}</span>'
+
+
+def check_keys(st):
+    return sorted((k for k, acs in (st.get("checks") or {}).items() if k[1].isdigit()),
+                  key=lambda k: (-int(k[1]), k[0]))
+
+
+CHECKS_ABOUT = ("A check can fail because we read the Form wrong, because a file is under the wrong constituency, or "
+                "because the Form and the official report differ by some votes. It does not mean that an election result is wrong.")
+
+
+def tally(acs, c):
+    n = Counter(a[c] for a in acs.values())
+    return n["pass"], n["fail"], n["cannot"]
+
+
+def check_cell(acs, c):
+    ok, bad, no = tally(acs, c)
+    share = f'{ok / (ok + bad):.0%}' if ok + bad else "—"
+    if ok and bad and share == "100%":
+        share = "99%"
+    more = f'<br>{no:,} can\'t be checked' if no else ""
+    return (f'<td class="num"><b>{share}</b><div class="sub">{ok:,} pass · <span class="{"bad" if bad else ""}">{bad:,} fail</span>'
+            f'{more}</div></td>')
+
+
+def failing(acs):
+    return [n for n in sorted(acs) if "fail" in (acs[n]["rows"], acs[n]["totals"], acs[n]["official"])]
+
+
+def failing_keys(st):
+    return [k for k in check_keys(st) if failing(st["checks"][k])]
+
+
+def checks_section(st):
+    keys = check_keys(st)
+    if not keys:
+        return ""
+    rows = []
+    for k in keys:
+        acs = st["checks"][k]
+        bad = len(failing(acs))
+        see = f'<a href="../{check_page(st, k)}">See {bad:,}</a>' if bad else '<span class="faint">none fail</span>'
+        rows.append(f'<tr><th scope="row">{e(HOUSE_NAME.get(k[0], k[0]))} {e(k[1])}<div class="sub">{len(acs):,} '
+                    f'constituenc{"ies" if len(acs) != 1 else "y"} read</div></th>'
+                    + "".join(check_cell(acs, c) for c, _, _ in CHECKS) + f'<td>{see}</td></tr>')
+    head = "".join(f'<th class="num">{name}</th>' for _, name, _ in CHECKS)
+    three = "".join(f"<li><b>{name}:</b> {e(about)}</li>" for _, name, about in CHECKS)
+    return ('<h2 id="checks">Checks</h2><p class="faint" style="font-size:14px">Three checks of every Form 20 read, for the '
+            'elections from 2014 on, with the share of constituencies that pass, of those that can be checked:</p>'
+            f'<ul class="faint" style="font-size:14px">{three}</ul>'
+            '<p class="faint" style="font-size:14px">The official figures are the votes cast on the machines, from the '
+            'Election Commission\'s <a href="https://www.eci.gov.in/statistical-reports">statistical reports</a>. '
+            f'{e(CHECKS_ABOUT)}</p>'
+            f'<div class="wrapx"><table><thead><tr><th>Election</th>{head}<th>What fails</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>")
+
+
+def check_block(st, n, a, name):
+    """One constituency's failures: what failed, the likely reason, the candidates and the rows."""
+    out = []
+    for f in a["files"]:
+        d = st["check_details"].get(f["file"])
+        if not d:
+            continue
+        marks = []
+        for c, title, _ in CHECKS:
+            sign = {"pass": "✓", "fail": "✗", "cannot": "–"}[f[c]]
+            why = CANNOT.get(f[c + "_why"], "") if f[c] == "cannot" else ""
+            marks.append(f'<span class="ck {f[c]}">{sign}</span> {title}' + (f' <span class="faint">({e(why)})</span>' if why else ""))
+        parts = [f'<p class="cks">{" &nbsp; ".join(marks)}</p>']
+        cause = CAUSE.get(d["cause"], "")
+        if d["cause"] == "other_constituency" and d.get("matches", "").startswith("ac"):
+            cause += f": its votes are those of AC {d['matches'][2:]}"
+        if cause:
+            parts.append(f'<p><b>Likely reason:</b> {e(cause)}.</p>')
+        gaps = d.get("missing") or []
+        if gaps:
+            some = ", ".join(str(g["number"]) for g in gaps[:20]) + (f" and {len(gaps) - 20} more" if len(gaps) > 20 else "")
+            parts.append(f'<p><b>Serial numbers missing from our reading:</b> {some}.</p>')
+        num_ = lambda v: f"{v:,}" if isinstance(v, int) else "—"
+        off = [c for c in d["candidates"] if (c["eci"] is not None and c["eci"] != c["ours"])
+               or (f["totals"] == "fail" and c["printed"] is not None and c["printed"] != c["ours"])
+               or (c["eci"] is None and f["official"] == "fail" and c["ours"])]
+        if off and "fail" in (f["totals"], f["official"]):
+            trs = "".join(
+                f'<tr><td>{e(c["name"] or "(name not read)")}{f"""<span class="sub"> {e(c["party"])}</span>""" if c["party"] else ""}</td>'
+                f'<td class="num">{num_(c["ours"])}</td><td class="num{" bad" if c["printed"] not in (None, c["ours"]) else ""}">'
+                f'{num_(c["printed"])}</td><td class="num{" bad" if c["eci"] not in (None, c["ours"]) else ""}">{num_(c["eci"])}</td></tr>'
+                for c in off[:40])
+            rest = len(d["candidates"]) - len(off)
+            parts.append('<div class="wrapx"><table class="acs"><thead><tr><th>Candidate</th><th class="num">Our sum</th>'
+                         '<th class="num">Form\'s total</th><th class="num">Official</th></tr></thead><tbody>'
+                         f'{trs}</tbody></table></div>'
+                         + (f'<p class="sub">The other {rest} match.</p>' if rest else ""))
+        bad = d.get("bad_rows") or []
+        if bad:
+            total = int(f["stations_bad"] or 0) + int(f["stations_unread"] or 0)
+            lis = "".join(
+                f'<li>page {b["page"]}, row starting “{e(b["station"]) or "(blank)"}”: '
+                + (f'the votes add up to {b["added"]:,}, the row says {b["printed"]:,}' if b["why"] == "sum"
+                   else "a number could not be read") + "</li>" for b in bad[:10])
+            parts.append(f'<p><b>Rows that do not add up:</b> {total:,} of {int(f["stations"]):,}'
+                         + (", the first 10:" if len(bad) > 10 else ":") + f'</p><ul class="sub">{lis}</ul>')
+        if int(f.get("shifted") or 0):
+            parts.append(f'<p class="sub">{int(f["shifted"]):,} rows were read with a cell too few or too many.</p>')
+        out.append("".join(parts))
+    return (f'<section class="fail" id="ac{n}"><h3>AC {n}{" · " + e(name) if name else ""}</h3>{"".join(out)}</section>'
+            if out else "")
+
+
+def render_checks(st, k):
+    acs = st["checks"][k]
+    names = {n: a.get("name", "") for n, a in (st.get("acs") or {}).get(k, {}).items()}
+    failed = failing(acs)
+    causes = Counter(f["cause"] for n in failed for f in acs[n]["files"][:1] if f["cause"])
+    title = f'{HOUSE_NAME.get(k[0], k[0])} {k[1]}'
+    lis = "".join(f'<li><b>{v:,}</b> {e(CAUSE.get(c, c))}</li>' for c, v in causes.most_common())
+    jump = " ".join(f'<a href="#ac{n}">{n}</a>' for n in failed)
+    body = f"""<p class="crumb"><a href="../states/{st['code']}.html#checks">← {e(st['name'])}</a></p>
+<h1>{e(st['name'])}, {e(title)}: Form 20s that fail a check</h1>
+<p class="lede">{len(failed):,} of {len(acs):,} constituencies read fail at least one of three checks: that each polling station's
+votes add up, that each candidate's votes add up to the Form's own total, and that they are the Election Commission's figure.</p>
+<div class="note">{e(CHECKS_ABOUT)}</div>
+<h2>Likely reasons</h2><ul>{lis}</ul>
+<h2>The constituencies</h2><p class="jump">{jump}</p>
+{"".join(check_block(st, n, acs[n], names.get(n, "")) for n in failed)}"""
+    desc = f"Form 20 polling-station results for {st['name']}, {title}: the constituencies where our reading fails a check, and why."
+    return page(f"{st['name']}, {title}: Form 20 checks", body, up="../", desc=desc, path=check_page(st, k))
 
 
 def render_state(st):
@@ -1174,7 +1455,7 @@ constituenc{"ies" if PCS.get(st["code"]) != 1 else "y"}</p>
 <h2>Lok Sabha elections</h2>{election_table(election_rows(st, ["parliament"]))}
 """ + (f"<h2>Assembly elections</h2>{election_table(election_rows(st, ['assembly']))}" if ae else "") + (
         f"<details><summary>By-elections ({len(byes)})</summary>{election_table(byes)}</details>" if byes else "") + f"""
-""" + ac_section(st) + f"""
+""" + checks_section(st) + ac_section(st) + f"""
 <h2>Polling-station lists</h2>
 <p class="faint" style="font-size:14px">{e(cap(src[1])) + "." if src[1] else ""} Newest first.</p>
 """ + ('<div class="wrapx"><table><thead><tr><th>List</th><th class="num">Stations</th><th>Files</th><th>Form</th></tr>'
@@ -1204,6 +1485,9 @@ def write(path, text):
     p.write_text(text, encoding="utf-8")
 
 
+RENAMED = {"mah": "mh", "kar": "ka", "guj": "gj", "tel": "tg"}
+
+
 def main():
     global ROOT, OUT, OLD_DATA
     ap = argparse.ArgumentParser(description="Build the Open Booth Data site.")
@@ -1223,6 +1507,7 @@ def main():
     global CACHE
     CACHE = cache
     for s in states:
+        read_checks(s)
         s["acs"] = read_acs(s)
         s["read"] = read_summary(s)
         s["probe"] = pr
@@ -1230,6 +1515,11 @@ def main():
     write("index.html", render_index(states))
     for s in states:
         write(f"{STATE_DIR}/{s['code']}.html", render_state(s))
+        for k in failing_keys(s):
+            write(check_page(s, k), render_checks(s, k))
+    for old, new in RENAMED.items():  # the pages' addresses before December 27, 2026
+        write(f"{STATE_DIR}/{old}.html", f'<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{new}.html">'
+              f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={new}.html"><a href="{new}.html">Moved here</a>\n')
     write("about.html", page(
         "About Open Booth Data: why we collect booth-wise election results", ABOUT, desc=(
             "Why and how we collect India's Form 20 polling-station results and polling-station lists from every "
@@ -1245,7 +1535,8 @@ def main():
     for f in ASSETS.iterdir():
         if f.is_file():
             shutil.copy2(f, OUT / "assets" / f.name)
-    pages = ["index.html", "about.html"] + [f"{STATE_DIR}/{s['code']}.html" for s in states]
+    pages = (["index.html", "about.html"] + [f"{STATE_DIR}/{s['code']}.html" for s in states]
+             + [check_page(s, k) for s in states for k in failing_keys(s)])
     if SITE_URL:
         today = datetime.now(IST).date().isoformat()
         write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'

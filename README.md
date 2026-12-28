@@ -10,7 +10,8 @@ and their flow's status records) and served by GitHub Pages from `docs/` on `mai
     make preview    # build _preview/ and open it
     make publish    # build, check, commit and push
     make acs        # the constituency figures, in each state repository whose Form 20s were read since
-    make update     # make acs, then make publish: the one to use after a flow run
+    make checks     # the three checks of the Form 20s from 2014 on (rows, totals, official votes from ec-stats)
+    make update     # make acs and make checks, then make publish: the one to use after a flow run
 
 | Path | What |
 |---|---|

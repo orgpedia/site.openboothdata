@@ -7,7 +7,8 @@
 #   make publish      build, check, commit docs/ and src/, and push: the site updates in a minute or two
 #   make check        the files a published site needs
 #   make acs          the constituency figures from each repository's read Form 20s (where new ones were read)
-#   make update       all of it: make acs, then make publish
+#   make checks       the three checks of the Form 20s from 2014 on (where new ones were read); STATES="ka mh" for some
+#   make update       all of it: make acs and make checks, then make publish
 
 SITE_URL ?= https://openboothdata.orgpedia.in
 ROOT     ?= ..
@@ -20,7 +21,13 @@ BUILD     = $(PY) src/build.py --root $(ROOT) $(if $(OLD_DATA),--old-data $(OLD_
 TEMPLATE_SRC ?= $(abspath ../template.ec-form20/packages/ecform20/src)
 FLOWS = $(wildcard $(ROOT)/*-form20/flow/form20/build_doc_/output)
 
-.PHONY: all build preview probe publish check acs update help
+# the constituency figures and the checks need govdoc alone: the runner's Python where it is there (text_run/), else the state repository's own
+RUN_PY   ?= $(wildcard $(abspath $(ROOT))/text_run/.venv/bin/python)
+CHECK_PY  = $(if $(RUN_PY),$(RUN_PY),uv run python)
+EC_STATS ?= $(abspath $(ROOT)/../ec-stats/export/elections)
+STATES   ?= $(patsubst %-form20,%,$(notdir $(patsubst %/flow/form20/build_doc_/output,%,$(FLOWS))))
+
+.PHONY: all build preview probe publish check acs checks update help
 
 all: build
 
@@ -53,11 +60,23 @@ acs:
 	  task=$$(dirname "$$out"); repo=$$(cd "$$task/../../.." && pwd); tsv="$$task/review/f20_acs.tsv"; \
 	  if [ ! -f "$$tsv" ] || [ -n "$$(find "$$out" -name '*.govdoc.json.zst' -newer "$$tsv" -print -quit)" ]; then \
 	    echo "$$repo: reading the constituency figures from its Form 20s"; \
-	    (cd "$$repo" && PYTHONPATH="$(TEMPLATE_SRC)" uv run python -m ecform20.acs flow/form20/build_doc_) || exit 1; \
+	    (cd "$$repo" && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$(TEMPLATE_SRC)" $(CHECK_PY) -m ecform20.acs flow/form20/build_doc_) || exit 1; \
 	  else echo "$$repo: constituency figures up to date"; fi; \
 	done
 
-update: acs publish
+checks:
+	@for s in $(STATES); do \
+	  repo=$$(cd "$(ROOT)/$$s-form20" && pwd) || exit 1; task="$$repo/flow/form20/build_doc_"; tsv="$$task/review/f20_checks.tsv"; \
+	  ls "$$task/output" 2>/dev/null | grep -qE -- '-(201[4-9]|20[2-9][0-9])\..*govdoc' || { echo "$$s: no Form 20 of 2014 or later read"; continue; }; \
+	  if [ ! -f "$$tsv" ] || [ "$(TEMPLATE_SRC)/ecform20/checks.py" -nt "$$tsv" ] \
+	     || [ -n "$$(find "$$task/output" -name '*.govdoc.json.zst' -newer "$$tsv" -print -quit)" ]; then \
+	    echo "$$s: checking its Form 20s"; \
+	    (cd "$$repo" && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$(TEMPLATE_SRC)" EC_STATS="$(EC_STATS)" \
+	       $(CHECK_PY) -m ecform20.checks flow/form20/build_doc_) || exit 1; \
+	  else echo "$$s: checks up to date"; fi; \
+	done
+
+update: acs checks publish
 
 help:
-	@sed -n '1,11p' makefile
+	@sed -n '1,12p' makefile
